@@ -9,9 +9,14 @@ Drafts whose example_id or question already exists in an existing draft
 file (default: data/generated_drafts.jsonl) are skipped, so a new output
 file holds only new examples and reviewed drafts are never replaced.
 
+--fact-id limits generation to the named facts (repeatable). Every target
+must exist, be "verified", have exactly 2 question templates and be named
+only once; otherwise nothing is generated.
+
 Usage:
     python ai/training/generate_dataset.py --dry-run
     python ai/training/generate_dataset.py --output data/new_drafts.jsonl
+    python ai/training/generate_dataset.py --fact-id FACT016 --output data/new_drafts.jsonl
 """
 
 import argparse
@@ -97,14 +102,81 @@ QUESTION_TEMPLATES = {
     "FACT015": [
         "Where can visitors enjoy kayaking in Dandeli?",
         "Which river is associated with kayaking in Dandeli?"
+    ],
+    "FACT016": [
+        "What is the ideal time to visit Dandeli Wildlife Sanctuary?",
+        "Which months are recommended for visiting Dandeli Wildlife Sanctuary?"
+    ],
+    "FACT017": [
+        "What safety requirements apply to rafting trips in Dandeli?",
+        "What does Karnataka Tourism require for all rafting trips?"
+    ],
+    "FACT018": [
+        "Which is the nearest airport to Dandeli?",
+        "Which airport does the Uttara Kannada District Administration identify as nearest to Dandeli?"
+    ],
+    "FACT019": [
+        "What is considered the best way to spot wildlife in Dandeli Wildlife Sanctuary?",
+        "What does Karnataka Tourism describe as the best way to spot wildlife in Dandeli?"
+    ],
+    "FACT020": [
+        "What does Karnataka Tourism say about Shiroli Peak?",
+        "What kind of views does Shiroli Peak offer?"
+    ],
+    "FACT021": [
+        "How far is Dandeli Wildlife Sanctuary from Dharwad by road?",
+        "What is the road distance from Hubballi to Dandeli Wildlife Sanctuary?"
+    ],
+    "FACT025": [
+        "Where can visitors take coracle rides in Dandeli Wildlife Sanctuary?",
+        "What does Karnataka Tourism say about coracle rides in Dandeli Wildlife Sanctuary?"
+    ],
+    "FACT026": [
+        "How are white-water rafting slots in Dandeli allocated?",
+        "What do rafting slot allocations in Dandeli depend on?"
     ]
 }
 
+# Number of question templates every --fact-id target must have.
+TEMPLATES_PER_TARGET = 2
 
-def select_verified_facts(facts):
-    """Return verified facts; report every fact that is left out."""
+
+def validate_target_facts(target_facts, facts_by_id):
+    """Return errors for the --fact-id targets (empty list when all are valid).
+
+    Every target must be named once, exist in the fact file, have status
+    "verified" and have exactly TEMPLATES_PER_TARGET question templates.
+    """
+    errors = []
+    seen = set()
+    for fact_id in target_facts:
+        if fact_id in seen:
+            errors.append(f"Fact ID {fact_id!r} is given more than once.")
+            continue
+        seen.add(fact_id)
+        if fact_id not in facts_by_id:
+            errors.append(f"Fact ID {fact_id!r} not found in fact store.")
+            continue
+        status = facts_by_id[fact_id].get("status")
+        if status != "verified":
+            errors.append(f"Fact ID {fact_id!r} has status {status!r}, expected 'verified'.")
+        templates = QUESTION_TEMPLATES.get(fact_id, [])
+        if len(templates) != TEMPLATES_PER_TARGET:
+            errors.append(f"Fact ID {fact_id!r} has {len(templates)} question template(s), "
+                          f"expected exactly {TEMPLATES_PER_TARGET}.")
+    return errors
+
+
+def select_verified_facts(facts, target_ids=None):
+    """Return verified facts; report every fact that is left out.
+
+    With target_ids, only those facts are considered; others are skipped silently.
+    """
     selected = []
+    target_set = set(target_ids) if target_ids else None
     for fact in facts:
+        if target_set is not None and fact.get("id") not in target_set:
+            continue
         status = fact.get("status")
         if status == "verified":
             selected.append(fact)
@@ -176,6 +248,9 @@ def parse_args(argv):
                              "(default: data/generated_drafts.jsonl)")
     parser.add_argument("--include-existing", action="store_true",
                         help="Do not skip examples already present in existing draft files")
+    parser.add_argument("--fact-id", dest="target_facts", action="append",
+                        help="Generate drafts only for this fact ID; repeatable "
+                             "(e.g. --fact-id FACT016 --fact-id FACT017)")
     return parser.parse_args(argv)
 
 
@@ -211,7 +286,16 @@ def main(argv=None):
         if fact_id not in known_ids:
             print(f"Warning: Question templates exist for unknown fact {fact_id}")
 
-    verified = select_verified_facts(facts)
+    if args.target_facts:
+        facts_by_id = {f["id"]: f for f in facts if isinstance(f, dict) and "id" in f}
+        target_errors = validate_target_facts(args.target_facts, facts_by_id)
+        if target_errors:
+            print("Target fact validation failed; no drafts generated.")
+            for error in target_errors:
+                print("-", error)
+            return 1
+
+    verified = select_verified_facts(facts, args.target_facts)
     examples, duplicate_errors = generate_examples(verified)
 
     if duplicate_errors:

@@ -86,9 +86,16 @@ def approve(d, *extra):
                "--facts", d / "raw_facts.json", "--output", d / "approved.jsonl", *extra)
 
 
+# These tests cover knowledge-example checks and the legacy behaviour path
+# (BEHAVIOUR records from train.jsonl, prompt migration), so they select it
+# explicitly. The reviewed behaviour path is covered by test_behaviour.py.
+LEGACY_BEHAVIOUR = ("--behaviour-source", "train")
+
+
 def final(d, *extra):
     args = ["--approved", d / "approved.jsonl", "--original", d / "train.jsonl",
-            "--manifest", d / "manifest.json", "--facts", d / "raw_facts.json", "--output", d / "final.jsonl"]
+            "--manifest", d / "manifest.json", "--facts", d / "raw_facts.json", "--output", d / "final.jsonl",
+            *LEGACY_BEHAVIOUR]
     return run("prepare_final_dataset.py", *args, *extra)
 
 
@@ -262,13 +269,15 @@ def test_final(x):
     recs = rjsonl(d / "approved.jsonl")
     wjsonl(d / "approved_bad.jsonl", recs + [dict(recs[0], example_id="FACT001-ffffffff")])
     code, out = run("prepare_final_dataset.py", "--approved", d / "approved_bad.jsonl", "--original", d / "train.jsonl",
-                    "--manifest", d / "manifest.json", "--facts", d / "raw_facts.json", "--output", d / "f2.jsonl")
+                    "--manifest", d / "manifest.json", "--facts", d / "raw_facts.json", "--output", d / "f2.jsonl",
+                    *LEGACY_BEHAVIOUR)
     check("record not approved in manifest -> error", code == 1 and "not approved in the review manifest" in out, out)
 
     legacy_file = d / "legacy_approved.jsonl"
     wjsonl(legacy_file, [{k: v for k, v in r.items() if k != "example_id"} for r in recs])
     code, out = run("prepare_final_dataset.py", "--approved", legacy_file, "--original", d / "train.jsonl",
-                    "--manifest", d / "manifest.json", "--facts", d / "raw_facts.json", "--output", d / "f4.jsonl")
+                    "--manifest", d / "manifest.json", "--facts", d / "raw_facts.json", "--output", d / "f4.jsonl",
+                    *LEGACY_BEHAVIOUR)
     check("approved records without example_id (old auto-approval format) rejected",
           code == 1 and "missing example_id" in out, out)
 

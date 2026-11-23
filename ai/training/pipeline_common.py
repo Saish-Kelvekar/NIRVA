@@ -23,6 +23,13 @@ APPROVED_PATH = DATA_DIR / "approved_train.jsonl"
 ORIGINAL_TRAIN_PATH = DATA_DIR / "train.jsonl"
 FINAL_PATH = DATA_DIR / "final_train.jsonl"
 
+# Behaviour examples under review (see check_behaviour.py). They use the same
+# record format, example IDs, content hashes and manifest format as
+# knowledge drafts, in their own files.
+BEHAVIOUR_DRAFTS_PATH = DATA_DIR / "behaviour_drafts.jsonl"
+BEHAVIOUR_MANIFEST_PATH = DATA_DIR / "behaviour_manifest.json"
+BEHAVIOUR_ID_PATTERN = re.compile(r"^BEHAVIOUR\d{3,}$")
+
 # ---------------------------------------------------------------------------
 # System prompt
 # ---------------------------------------------------------------------------

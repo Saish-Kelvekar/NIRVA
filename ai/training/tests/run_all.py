@@ -23,7 +23,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(TESTS))
 from test_golden import diff_checksums, tree_checksums  # noqa: E402
 
-SUITES = ("test_pipeline.py", "test_golden.py", "test_quality_checks.py")
+SUITES = ("test_pipeline.py", "test_golden.py", "test_quality_checks.py", "test_generate_dataset.py",
+          "test_behaviour.py", "test_eval_v2.py", "test_finetune_preflight.py")
 
 
 def main():

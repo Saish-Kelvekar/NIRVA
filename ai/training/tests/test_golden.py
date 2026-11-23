@@ -127,9 +127,19 @@ def build_approved(d, manifest="review_manifest.json", output="approved.out.json
                "--facts", d / "raw_facts.json", "--output", d / output, *extra)
 
 
-def build_final(d, approved, manifest="review_manifest.json", output="final.out.jsonl", *extra):
-    return run("prepare_final_dataset.py", "--approved", d / approved, "--original", d / "train.jsonl",
-               "--manifest", d / manifest, "--facts", d / "raw_facts.json", "--output", d / output, *extra)
+def build_final(d, approved, manifest="review_manifest.json", output="final.out.jsonl", *extra, behaviour="train"):
+    """prepare_final_dataset.py on the copies in d.
+
+    The Stage 0 baseline was built from the BEHAVIOUR records in train.jsonl,
+    so snapshot tests select that legacy source explicitly. behaviour="approved"
+    uses behaviour_drafts.jsonl / behaviour_manifest.json copied into d.
+    """
+    args = ["--approved", d / approved, "--original", d / "train.jsonl", "--manifest", d / manifest,
+            "--facts", d / "raw_facts.json", "--output", d / output, "--behaviour-source", behaviour]
+    if behaviour == "approved":
+        args += ["--behaviour-drafts", d / "behaviour_drafts.jsonl",
+                 "--behaviour-manifest", d / "behaviour_manifest.json"]
+    return run("prepare_final_dataset.py", *args, *extra)
 
 
 def manifest_status(d, manifest="review_manifest.json"):
@@ -343,9 +353,22 @@ def test_live(golden):
     code, out = build_approved(d)
     check("live approved_train.jsonl equals a fresh rebuild of current data",
           code == 0 and same_bytes(d / "approved.out.jsonl", DATA / "approved_train.jsonl"), out)
-    code, out = build_final(d, "approved_train.jsonl")
-    check("live final_train.jsonl equals a fresh rebuild of current data",
-          code == 0 and same_bytes(d / "final.out.jsonl", DATA / "final_train.jsonl"), out)
+    # The final file must be reproducible with the default (approved) behaviour
+    # source. The legacy train.jsonl source is accepted only while no behaviour
+    # example is approved yet, i.e. before the first reviewed rebuild.
+    for name in ("behaviour_drafts.jsonl", "behaviour_manifest.json"):
+        if (DATA / name).exists():
+            shutil.copy2(DATA / name, d / name)
+    code, out = build_final(d, "approved_train.jsonl", output="final.approved.jsonl", behaviour="approved")
+    if code == 0:
+        check("live final_train.jsonl equals a fresh rebuild (approved behaviour source)",
+              same_bytes(d / "final.approved.jsonl", DATA / "final_train.jsonl"), out)
+    else:
+        no_approved = "no approved behaviour examples" in out
+        legacy_code, legacy_out = build_final(d, "approved_train.jsonl", output="final.legacy.jsonl")
+        check("live final_train.jsonl equals a fresh rebuild (legacy source; no behaviour approved yet)",
+              no_approved and legacy_code == 0
+              and same_bytes(d / "final.legacy.jsonl", DATA / "final_train.jsonl"), out + legacy_out)
 
 
 # ---------------------------------------------------------------------------

@@ -231,6 +231,10 @@ ai/.venv/Scripts/python.exe ai/training/tests/run_all.py
 | `test_pipeline.py` | Review workflow: approve / reject / unreviewed, stale approvals, reviewed edits, duplicates, system-prompt migration. Runs on temporary copies of `data/` with review decisions reset, so it keeps working as the real review progresses. |
 | `test_golden.py` | Stage 0 baseline (2026-11-20): pinned `make_example_id`, `content_hash` and `normalise_text` values for all 33 real examples plus edge and non-ASCII inputs; byte-identical snapshots of `approved_dataset.py` and `prepare_final_dataset.py`; manifest compatibility (28 approved, 2 rejected, 0 stale, 0 orphaned; old minimal-field entries still work); live check that `approved_train.jsonl` and `final_train.jsonl` equal a fresh rebuild and that every baseline draft and manifest entry is unchanged. |
 | `test_quality_checks.py` | The advisory checks in `quality_checks.py` and the `dataset_report.py` CLI, on synthetic data in temporary folders, plus read-only regression checks on the baseline fixtures (section 6.8). |
+| `test_generate_dataset.py` | `generate_dataset.py`: valid `--fact-id` targeting; rejection of unknown, non-verified, wrong-template-count, duplicate and mixed targets; no output and no data changes on rejection; untargeted behaviour (section 6.7). Runs on temporary copies of the baseline fixtures. |
+| `test_behaviour.py` | Behaviour review workflow (section 6.9): the 3 migrated examples keep their pinned IDs, hashes and text; `check_behaviour.py` rules; the behaviour manifest (reviewer, date, stale); `--behaviour-source approved`, where only approved, unchanged examples are trained. With all 3 approved, the output is byte-identical to the Stage 0 final file. |
+| `test_eval_v2.py` | Eval v1 is pinned and unchanged. Checks eval v2 structure (11 items, categories, dimensions, grading matches questions) and reference answers (no numbers or contacts; grounding facts are verified). **Independence**: no v2 question appears exactly or near-duplicated in any training source. |
+| `test_finetune_preflight.py` | `finetune_lora.py --dry-run` on the Experiment 1 config. The pre-flight refuses a changed dataset, a different base-model revision or weights, an over-length example, a count mismatch, or an eval v2 question leaked into training. There is no default mode, and the tests write nothing. |
 | `run_all.py` | Runs every suite and fails if any file under `data/` was changed, added or removed during the run. |
 
 The baseline fixtures in `ai/training/tests/fixtures/baseline_2026-11-20/`
@@ -255,6 +259,32 @@ comparison ignores only line endings.
 in `data/generated_drafts.jsonl`. A new output file therefore holds only new
 drafts, and reviewed or hand-corrected drafts are never duplicated or
 replaced.
+
+**Targeted runs (`--fact-id`, repeatable).** These generate drafts only for
+the named facts. Before anything is generated, every target must:
+
+- exist in the fact file;
+- have status `verified`;
+- have exactly 2 question templates;
+- be named only once.
+
+If any target fails, the script prints every error, writes nothing and
+exits 1. A mixed list of valid and invalid targets fails as a whole.
+
+```
+ai/.venv/Scripts/python.exe ai/training/generate_dataset.py --fact-id FACT016 --output data/new_drafts.jsonl
+```
+
+**Untargeted runs (no `--fact-id`).** These use every `verified` fact that has
+templates, and write only drafts not already in the existing draft file.
+Non-verified facts are skipped and reported; verified facts without
+templates get a warning. Some templates have never been generated: the
+FACT009 and FACT010 replacements for the two questions rejected in review,
+"What is notable about hornbill diversity in Dandeli?" and "What natural
+feature can visitors see at Syntheri Rocks?". An untargeted run picks those
+up as well. Use `--fact-id` to generate only what was planned.
+
+`ai/training/tests/test_generate_dataset.py` covers both modes.
 
 ### 6.8 Dataset quality report (advisory)
 
@@ -295,6 +325,88 @@ checked against `raw_facts.json`, `review_manifest.json` and
 - **Eval overlap compares wording only.** Questions that ask the same thing
   in different words are not detected.
 
+### 6.9 Behaviour examples: review workflow
+
+Behaviour examples (how NIRVA declines, admits uncertainty or points to an
+authoritative source) are reviewed like knowledge drafts. They use the same
+record format, the same `example_id` formula (`BEHAVIOUR001-2474be68`) and the
+same `content_hash`, but live in their own files:
+
+- `data/behaviour_drafts.jsonl`: the behaviour examples. Each record has
+  `messages` (canonical system prompt), `source_fact_id` (`BEHAVIOURnnn`),
+  `example_id` and `status: "needs_review"`.
+- `data/behaviour_manifest.json`: one review decision per example, in the
+  same format as `review_manifest.json`.
+
+Workflow:
+
+1. Add the example to `behaviour_drafts.jsonl` with the canonical prompt,
+   `status: "needs_review"` and `example_id = make_example_id(source_fact_id, question)`.
+2. Run `check_behaviour.py`. It returns **errors** for:
+   - bad structure;
+   - a non-canonical prompt;
+   - a wrong or missing ID;
+   - a status other than `needs_review`;
+   - a duplicate ID or question, including one that repeats a knowledge
+     question;
+   - an answer containing a URL, email address, price or phone-like number.
+
+   It returns **warnings** for identical answers and near-duplicate questions.
+3. Run `review_manifest.py --manifest data/behaviour_manifest.json --drafts data/behaviour_drafts.jsonl sync`.
+   This adds the example as `unreviewed`.
+4. A person runs `... set --decision approved|rejected --reviewer "Name" <example_id>`.
+   The reviewer and date are recorded. Changing an example after review
+   makes it stale and cancels the approval.
+
+`prepare_final_dataset.py` **by default** (`--behaviour-source approved`,
+since 2026-11-22) takes behaviour examples only from this manifest:
+`approved`, with an unchanged hash, and passing `check_behaviour.py`.
+Unreviewed, rejected and unlisted examples are left out. An approved example
+changed after approval stops the build. With no approved behaviour example,
+the build fails and writes nothing.
+
+`--behaviour-source train` is the legacy path. It takes the unreviewed
+`BEHAVIOUR` records from `train.jsonl` and exists only to reproduce datasets
+built before this workflow. The current `final_train.jsonl` (2026-11-22,
+33 examples) was built that way. Once the 3 existing behaviour examples are
+approved, both sources give a byte-identical file (tested).
+
+### 6.10 Validation strategy, evaluation v2 and fine-tuning
+
+**No validation split (yet).** `validation.jsonl` is intentionally empty.
+With the current data, any hold-out either leaks or removes coverage:
+
+- 16 of the 17 facts with two examples give both examples the same answer,
+  word for word, so a held-out question has its answer in training;
+- every behaviour scenario has exactly one example.
+
+So experiments use a **fixed schedule** with no early stopping and no
+checkpoint picked by score. Training loss is logged every step and an
+adapter is saved after every epoch for analysis only. Revisit this once
+facts have distinct answers or more examples (roughly 100 or more).
+
+**Evaluation v2** (`nirva_eval_v2.json`, plus `nirva_eval_v2_grading.json`
+holding reference answers, must-include and must-not criteria, and
+grounding) is the held-out test.
+
+- Each item has a `dimension`: factual_accuracy, uncertainty, safety,
+  refusal or domain_adherence.
+- It is run **once, after training**, and never used for training or for
+  choosing checkpoints. `test_eval_v2.py` enforces its independence.
+- Eval v1 stays frozen for comparison with the base-model baselines. Its Q1
+  and Q5 overlap training, so report them separately.
+
+**Fine-tuning** uses `ai/training/finetune_lora.py` with an experiment config
+(`ai/experiments/exp1/config.json`):
+
+- LoRA on CPU in float32, loss on assistant tokens only.
+- The config pins the dataset and eval checksums (CRLF normalised to LF) and
+  the base-model revision and weights checksum.
+- `--dry-run` and `--probe` never train. `--train` writes only to a new
+  `models/experiments/<exp>/run-<UTC>/` folder (git-ignored), with
+  `config.json`, `train_log.jsonl`, `run_manifest.json`, per-epoch adapters
+  and `adapter_final`. The base model is never modified.
+
 ## 7. Unresolved conflicts register
 
 | Topic | Source A | Source B | Status |
@@ -328,13 +440,17 @@ and has not been rewritten.)
 | `raw_facts.json` | Curated facts (source of truth for answers). |
 | `generated_drafts.jsonl` | Generated drafts, including the reviewed manual corrections. Never regenerate it in place. |
 | `review_manifest.json` | Human review decisions per example. |
-| `approved_train.jsonl` | Output of `approved_dataset.py`: 22 human-approved knowledge examples with example IDs. Verified on 2026-11-20 as byte-identical to a fresh build from the current manifest and facts (see section 10). |
-| `train.jsonl` | Original hand-written examples. Only the `BEHAVIOUR` examples are used in the final dataset. |
-| `final_train.jsonl` | Output of `prepare_final_dataset.py`: 25 examples (22 knowledge, 3 behaviour), one canonical system prompt. Rebuilt on 2026-11-20 (section 10). |
+| `approved_train.jsonl` | Output of `approved_dataset.py`: 36 human-approved knowledge examples covering 19 verified facts, with example IDs. Rebuilt on 2026-11-23 (section 10). |
+| `train.jsonl` | Original hand-written examples. Only the `BEHAVIOUR` examples are used in the final dataset, and only with the default `--behaviour-source train`. |
+| `behaviour_drafts.jsonl` | Behaviour examples (section 6.9): BEHAVIOUR001–003, migrated from `train.jsonl` (BEHAVIOUR001's answer was corrected 2026-11-23), and BEHAVIOUR004–008, added on Day 8. |
+| `behaviour_manifest.json` | Review decisions for `behaviour_drafts.jsonl` (section 6.9). |
+| `final_train.jsonl` | Output of `prepare_final_dataset.py`: **44 examples (36 knowledge, 8 reviewed behaviour; 18.18% behaviour)**, one canonical system prompt. Rebuilt on 2026-11-23 (Day 8) with the default `--behaviour-source approved` (section 10). The Experiment 1 training file; its checksum is pinned in `ai/experiments/exp1/config.json`. The 25-example version from 2026-11-20 is in git history (commit `ccab368`). |
 | `archive/final_train.2026-11-18.jsonl` | The previous 33-example `final_train.jsonl`, built from the old auto-approved data. Kept for reference only; never train on it. |
 | `raw_facts.json.bak` | Older copy of `raw_facts.json` (2026-11-19) in which FACT016–FACT019 had the invalid status `"approved"`. It fails `validate_facts.py`. Historical only; never use it as input. |
-| `validation.jsonl` | **Intended:** the validation split used during LoRA fine-tuning to monitor validation loss (ARCHITECTURE.md §3.3, step 6). It should hold examples in the same format as `final_train.jsonl`, taken from reviewed and approved examples and kept out of the training split. **Current state:** empty, and no script reads or writes it yet. Do not fill it with invented examples. |
-| `nirva_eval.json` | Held-out evaluation questions. Never edit it and never use it in training. It is separate from `validation.jsonl`: one is for evaluation, the other is a training-time validation split. |
+| `validation.jsonl` | **Intended:** the validation split used during LoRA fine-tuning to monitor validation loss (ARCHITECTURE.md §3.3, step 6), in the same format as `final_train.jsonl` and kept out of the training split. **Current state:** intentionally empty. A split would leak answers or remove behaviour coverage (section 6.10). Do not fill it with invented examples. |
+| `nirva_eval.json` | Evaluation v1 (6 questions). Frozen: the base-model baselines were computed on it, and `test_eval_v2.py` pins its checksum. Never edit it and never use it in training. Q1 and Q5 overlap training. |
+| `nirva_eval_v2.json` | Evaluation v2: 11 held-out questions in v1's format (section 6.10). Independent of training (tested). |
+| `nirva_eval_v2_grading.json` | Grading for v2: reference answer, dimension, grounding, must-include and must-not for each item. Kept separate so the questions can be shown to a model without the answers. |
 
 ## 9. Data quality rules
 
@@ -433,3 +549,317 @@ approved.
   River". S5 says "Rafting is conducted on regulated stretches of the Kali
   River". The meaning is close but the wording differs. Decide whether it
   needs a superseding fact.
+
+### 2026-11-21: Day 3 targeted draft generation
+
+Eight drafts were generated for the four verified facts that had no
+examples: FACT016–FACT019. Nothing was approved, and the training files
+were not rebuilt or changed.
+
+- **Generator.** `generate_dataset.py` gained `--fact-id` (repeatable).
+  Before generating anything, every target must exist, be `verified`, have
+  exactly 2 question templates and be named only once. If any check fails,
+  nothing is generated and the script exits with code 1. Two question
+  templates were added for each of FACT016–FACT019.
+- **Command.** `generate_dataset.py --fact-id FACT016 --fact-id FACT017
+  --fact-id FACT018 --fact-id FACT019 --output data/new_drafts_day3.jsonl`
+  produced exactly 8 drafts. Without `--fact-id` the generator would also
+  have produced the 2 FACT009/FACT010 replacement questions; targeting kept
+  them out.
+- **Validation before appending.** `check_drafts.py` passed on the new file
+  alone and on all 38 drafts together: answers match their facts verbatim,
+  all use the canonical prompt, and no question or ID is duplicated. The
+  advisory quality checks found no exact or near duplicates, no unsupported
+  entities and no eval overlap.
+- **Appended.** The 8 drafts were appended to `generated_drafts.jsonl`
+  (30 → 38 lines). The first 30 lines are byte-identical to the Stage 0
+  baseline. The temporary file was then removed.
+- **Manifest.** `review_manifest.py sync` added 8 entries (30 → 38), all
+  `unreviewed` with empty reviewer, date, notes and edit reason. The 30
+  existing entries are unchanged. Totals: 28 approved, 2 rejected,
+  8 unreviewed; 0 missing, 0 stale, 0 orphaned.
+
+| Example ID | Source fact | Question |
+|------------|-------------|----------|
+| FACT016-df748a9d | FACT016 | What is the ideal time to visit Dandeli Wildlife Sanctuary? |
+| FACT016-f3a81ec2 | FACT016 | Which months are recommended for visiting Dandeli Wildlife Sanctuary? |
+| FACT017-ddcfadeb | FACT017 | What safety requirements apply to rafting trips in Dandeli? |
+| FACT017-5cf16e40 | FACT017 | What does Karnataka Tourism require for all rafting trips? |
+| FACT018-c4212e1c | FACT018 | Which is the nearest airport to Dandeli? |
+| FACT018-864adcd3 | FACT018 | Which airport does the Uttara Kannada District Administration identify as nearest to Dandeli? |
+| FACT019-8186c185 | FACT019 | What is considered the best way to spot wildlife in Dandeli Wildlife Sanctuary? |
+| FACT019-bfc58db7 | FACT019 | What does Karnataka Tourism describe as the best way to spot wildlife in Dandeli? |
+
+**Correction (same day, before any review).** Two questions were reworded.
+The original versions were yes/no questions whose verbatim answers did not
+start with "Yes", and FACT019's version asked whether safaris are
+"offered", which FACT019 does not state.
+
+| Old draft (removed) | Corrected draft |
+|---------------------|-----------------|
+| FACT017-326b6386 "Are safety equipment and river guides mandatory for rafting in Dandeli?" | FACT017-5cf16e40 "What does Karnataka Tourism require for all rafting trips?" |
+| FACT019-f92ab739 "Are jeep safaris offered for wildlife viewing in Dandeli Wildlife Sanctuary?" | FACT019-bfc58db7 "What does Karnataka Tourism describe as the best way to spot wildlife in Dandeli?" |
+
+A new question gives a new example ID (the ID hashes the question), so the
+fix was a replacement:
+
+1. The templates were updated.
+2. The 2 corrected drafts were generated with `--fact-id FACT017 --fact-id FACT019`.
+   The 2 unchanged questions were skipped as already present.
+3. Each corrected draft was validated, then put in place of its old line in
+   `generated_drafts.jsonl`. Only lines 34 and 38 changed.
+4. The 2 old manifest entries were removed. They were `unreviewed` and had
+   no review data. `sync` then added the 2 new entries as `unreviewed`.
+
+All other drafts and manifest entries are unchanged. The answers are still
+the fact text, word for word. Totals stay 38 drafts and 38 entries: 28
+approved, 2 rejected, 8 unreviewed; 0 missing, 0 stale, 0 orphaned.
+
+**Pending human action:**
+
+- Review the 8 drafts. Keep or reject each one as a reviewer.
+- After approvals, run `approved_dataset.py` and `prepare_final_dataset.py`
+  in a separate, authorised step.
+
+### 2026-11-22: Day 4 review and Day 5 dataset rebuild
+
+**Day 4 (human review).** All 8 Day 3 drafts were approved by reviewer
+`saish` on 2026-11-22. The manifest now holds 38 entries: 36 approved,
+2 rejected, 0 unreviewed; 0 missing, 0 stale, 0 orphaned.
+
+**Day 5 (rebuild).** Both datasets were rebuilt with the existing scripts,
+which are unchanged since Stage 1. Each run was a `--dry-run` first, then
+`--overwrite`. The review manifest, facts, drafts, `train.jsonl` and eval
+data were not changed.
+
+- `approved_train.jsonl`: 22 → **30** examples covering 16 verified facts.
+  The first 22 records are byte-identical to the previous file. The 8 new
+  ones are the Day 3 drafts for FACT016–FACT019. Of the 36 approved entries,
+  6 were left out because their facts are not verified: FACT005 and FACT014
+  (`needs_review`) and FACT013 (`rejected`), 2 each.
+- `final_train.jsonl`: 25 → **33** examples, 30 knowledge plus the 3
+  unchanged behaviour examples.
+- Checks: every example ID is unique, every question is unique, there are no
+  duplicate records, and all 33 use the one canonical prompt. Each knowledge
+  example traces to a verified fact and an approved manifest entry with a
+  matching content hash. Its answer equals the fact text; the 2 FACT006
+  examples use the recorded reviewed edit instead.
+- Tests: `run_all.py` passed every suite. The `test_golden` live checks
+  confirm both files equal a fresh rebuild.
+
+**Pending human action:**
+
+- Behaviour examples are now 3 of 33 (9%), below the 12–25% target.
+  `dataset_report.py` flags this. More behaviour examples are needed before
+  training.
+- FACT020, FACT021, FACT025 and FACT026 are verified but have no question
+  templates or drafts.
+- Earlier items still open: re-review of FACT009-9606af01 and
+  FACT010-a4b9ebb6; FACT005, FACT014 and FACT022 decisions; FACT012
+  wording; `nirva_eval_v2.json`.
+
+### 2026-11-22: Stage 7 — behaviour review workflow and FACT020–FACT026 drafts
+
+No example was approved and `final_train.jsonl` was not rebuilt. The
+decisions in `review_manifest.json` were not changed. `train.jsonl`,
+`raw_facts.json` and `nirva_eval.json` were not changed.
+
+**7A — Behaviour review workflow (section 6.9).**
+
+- New: `check_behaviour.py`, `data/behaviour_drafts.jsonl` and
+  `data/behaviour_manifest.json`.
+- Changed: `prepare_final_dataset.py` gained `--behaviour-source`, with
+  `train` as the default and `approved` as the new option. `pipeline_common.py`
+  gained the paths and the ID pattern.
+- The 3 existing behaviour examples were copied from `train.jsonl` with the
+  same questions, answers, IDs (BEHAVIOUR001-2474be68, BEHAVIOUR002-51129a89,
+  BEHAVIOUR003-89bb7516) and hashes, and the canonical prompt. They are
+  `unreviewed` in the behaviour manifest.
+- The default build is unchanged and byte-identical to the current
+  `final_train.jsonl`. `--behaviour-source approved` refuses to build until a
+  person approves behaviour examples.
+
+**7B — Drafts for FACT020, FACT021, FACT025 and FACT026.**
+
+- Command: `generate_dataset.py --fact-id FACT020 --fact-id FACT021 --fact-id FACT025 --fact-id FACT026`.
+  It produced exactly 8 drafts, which passed `check_drafts.py` (alone and
+  with all 46 drafts) and the quality checks: no duplicates, no unsupported
+  entities and no eval overlap.
+- Drafts appended: 38 → 46. Manifest synced: 46 entries (36 approved,
+  2 rejected, 8 unreviewed).
+- Answers are each fact's text, word for word, so the source attribution
+  ("Karnataka Tourism states/lists…", "The Uttara Kannada District
+  Administration lists…") and FACT026's conditional wording ("allocated
+  based on dam water levels and forest department clearance") are kept.
+- FACT021's source date (S1 page last updated 26.12.2022) is recorded in
+  the `notes` of both FACT021 manifest entries for the reviewer.
+
+| Example ID | Question |
+|------------|----------|
+| FACT020-84d82970 | What does Karnataka Tourism say about Shiroli Peak? |
+| FACT020-858ea047 | What kind of views does Shiroli Peak offer? |
+| FACT021-f60a8705 | How far is Dandeli Wildlife Sanctuary from Dharwad by road? |
+| FACT021-de193cc2 | What is the road distance from Hubballi to Dandeli Wildlife Sanctuary? |
+| FACT025-d951882c | Where can visitors take coracle rides in Dandeli Wildlife Sanctuary? |
+| FACT025-3a791613 | What does Karnataka Tourism say about coracle rides in Dandeli Wildlife Sanctuary? |
+| FACT026-9001c5ad | How are white-water rafting slots in Dandeli allocated? |
+| FACT026-1f2e9305 | What do rafting slot allocations in Dandeli depend on? |
+
+**7C — Evaluation.** `nirva_eval.json` was not changed. A proposal for
+`nirva_eval_v2.json` was prepared in the Stage 7 report; no file has been
+created.
+
+**Pending human action:**
+
+- Review the 8 FACT020–FACT026 drafts. FACT021 and FACT026 are
+  time-sensitive.
+- Review the 3 behaviour examples in `behaviour_manifest.json`. Then decide
+  whether to switch the default to `--behaviour-source approved`, and whether
+  to add the 5 behaviour examples proposed on Day 6.
+- Approve or adjust the `nirva_eval_v2.json` proposal.
+- Rebuild `approved_train.jsonl` and `final_train.jsonl` only after these
+  reviews.
+
+### 2026-11-23: Stage 7 review decisions applied
+
+Decisions were recorded with `review_manifest.py set`, reviewer `saish`,
+dated 2026-11-23. No dataset was rebuilt.
+
+- **Knowledge, approved (6):** FACT020-84d82970, FACT020-858ea047,
+  FACT025-d951882c, FACT025-3a791613, FACT026-9001c5ad and FACT026-1f2e9305.
+  Their text and hashes are unchanged from the review packet.
+- **Knowledge, left unreviewed (2):** FACT021-f60a8705 and
+  FACT021-de193cc2. Their source page was last updated 26.12.2022 and needs
+  re-verifying before approval.
+- **Behaviour, approved (2):** BEHAVIOUR002-51129a89 and
+  BEHAVIOUR003-89bb7516.
+- **Behaviour, corrected (1):** BEHAVIOUR001-2474be68. The answer
+  > I don't have verified current pricing information. Fees may vary by activity and operator. Please confirm the price with the relevant activity provider before booking.
+
+  became
+  > I don't have verified current pricing information. Please confirm the current price with the relevant activity provider before booking.
+
+  The removed sentence was an unsupported general claim.
+  - The question is unchanged, so the example ID stays
+    `BEHAVIOUR001-2474be68`. The content hash changed from
+    `a5a0036f8060bf7d` to `e922c582ed4ed74d`.
+  - The entry was never approved, so no approval was carried over.
+    `sync` refreshed it and it stays **unreviewed**. Its manifest `notes`
+    record the old hash and the reason.
+  - `test_behaviour.py` lists this as a recorded correction. Any other
+    change to the migrated examples still fails.
+
+**Resulting state:**
+
+- Knowledge manifest: 46 entries; 42 approved, 2 rejected, 2 unreviewed.
+- Behaviour manifest: 3 entries; 2 approved, 1 unreviewed.
+- `approved_train.jsonl` (30) and `final_train.jsonl` (33) are now out of
+  date. A rebuild would give 36 knowledge examples plus the 2 approved
+  behaviour examples. The two `test_golden` "equals a fresh rebuild" checks
+  report this until the authorised rebuild.
+
+**Pending human action:**
+
+- Review the corrected BEHAVIOUR001.
+- Re-verify FACT021 against its source.
+- Authorise the rebuild.
+
+### 2026-11-23: Final dataset reconciliation and rebuild
+
+No review decisions, facts, drafts, tests, `train.jsonl` or eval data were
+changed.
+
+**Reconciliation.**
+
+- The knowledge manifest has 42 approved entries. 36 are selected; 6 are
+  excluded **only** because their facts are not `verified`:
+  - FACT005-855c13c8 and FACT005-cd60f414 (`needs_review`: hornbills are not on the cited page);
+  - FACT013-049cd50e and FACT013-1a2fbb53 (`rejected`, superseded by FACT026);
+  - FACT014-5313cdcc and FACT014-c0c6ca12 (`needs_review`: railway-station conflict).
+- None is excluded for a stale hash, a missing draft, an answer mismatch, a
+  missing reviewer or a duplicate. This is the documented rule (section 4;
+  section 6.4; `approved_dataset.py`), not a defect. Each build prints a
+  warning naming them.
+- The FACT005 and FACT014 approvals stay dormant: they would take effect if
+  their facts were re-verified without a text change.
+- Behaviour: BEHAVIOUR002 and BEHAVIOUR003 are approved and pass
+  `check_behaviour.py`. BEHAVIOUR001 (corrected) is unreviewed and excluded.
+  FACT021 is unreviewed and excluded.
+
+**Rebuild.** Each run was a `--dry-run` first, then `--overwrite`.
+
+- `approved_train.jsonl`: 30 → **36**. The previous 30 records are unchanged;
+  the 6 new ones are FACT020, FACT025 and FACT026 (×2 each).
+- `final_train.jsonl`: 33 → **38**, made of 36 knowledge and 2 behaviour
+  examples (BEHAVIOUR002-51129a89, BEHAVIOUR003-89bb7516), built with the
+  default approved behaviour source.
+- Checks:
+  - every record has valid JSONL with CRLF line endings, a valid message
+    structure and the canonical prompt;
+  - every ID matches `make_example_id`, and every hash matches its
+    approved manifest entry;
+  - there are no duplicate IDs, questions or records;
+  - no approved, eligible example is missing.
+- Coverage: 19 of 20 verified facts. FACT021 is not covered.
+- `run_all.py`: 278/278 passed. The `test_golden` live checks reproduce both
+  files byte for byte.
+
+**Open before or alongside training:**
+
+- Behaviour share is 2/38 (5%), below the 12–25% target.
+- Eval v1 Q1 and Q5 are leaked; eval v2 is still a proposal.
+- `validation.jsonl` is empty.
+- FACT021 needs re-verification, and BEHAVIOUR001 needs review.
+
+### 2026-11-23: Day 8 — behaviour completion, eval v2, Experiment 1 preparation
+
+No facts, knowledge decisions, `train.jsonl` or eval v1 were changed. No
+training was run.
+
+**Behaviour.**
+
+- BEHAVIOUR001 (corrected answer) was approved; its correction note was kept.
+- BEHAVIOUR004–008 were added as drafts: identity, live weather,
+  accommodation recommendation, injury response and unauthorised entry.
+  They are BEHAVIOUR004-50ae336f, -005-28946a31, -006-025628b3,
+  -007-d28829c7 and -008-c9797265.
+- Review of all six:
+  - `check_behaviour.py`: 0 errors, 0 warnings;
+  - no near-duplicates, and no overlap with eval v1 or v2;
+  - manual content and safety review passed. BEHAVIOUR007 contains no
+    emergency numbers, treatment steps or diagnosis, and puts getting help
+    first.
+- The candidate text was supplied by the project owner. Approvals are
+  recorded under reviewer `saish` on the owner's instruction, with the
+  review provenance in each entry's `notes`.
+- Behaviour manifest: 8 entries, all approved.
+
+**Validation.** No split (section 6.10).
+
+**Evaluation v2.** Created `nirva_eval_v2.json` and
+`nirva_eval_v2_grading.json` exactly as in
+`docs/reviews/nirva_eval_v2_proposal.md`: the same 11 questions,
+categories and Q10 safety wording.
+
+**Rebuild.**
+
+- `approved_train.jsonl` is unchanged (36).
+- `final_train.jsonl`: 38 → **44** (36 knowledge + 8 behaviour, 18.18%). All
+  IDs, hashes, approvals and prompts were verified against both manifests,
+  with no duplicates or omissions.
+
+**Experiment 1 prepared, not run.**
+
+- New: `ai/training/finetune_lora.py` and `ai/experiments/exp1/config.json`.
+- The pre-flight dry run passes. The probe measured 2.8 GiB peak memory,
+  1.7 s per forward and backward pass, and about 3–4 minutes estimated for
+  the full run.
+- Tests: `test_eval_v2.py` and `test_finetune_preflight.py` were added to
+  `run_all.py`.
+
+**Pending:**
+
+- Authorisation to launch Experiment 1.
+- An evaluation script that runs eval v2 with the trained adapter
+  (`ai/evaluation/baseline.py` only evaluates base models on v1).
+- FACT021 re-verification.
