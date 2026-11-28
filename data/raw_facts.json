@@ -269,5 +269,18 @@
     "time_sensitive": true,
     "status": "verified",
     "verification_note": "Supersedes FACT013 (Day 2 audit). Page text fetched 2026-11-20: 'Pre-booking is advised, and slots are allocated based on dam water levels and forest department clearance.'"
-  }
+  },
+
+{
+  "id": "FACT027",
+  "category": "geography",
+  "fact": "Dandeli has a City Municipal Council (CMC), listed by the Uttara Kannada District Administration.",
+  "source": "Uttara Kannada District Administration",
+  "source_url": "https://uttarakannada.nic.in/en/public-utility/cmc-dandeli/",
+  "confidence": "high",
+  "time_sensitive": false,
+  "status": "verified",
+  "verification_note": "Verified 2026-11-28 against the official district administration municipality listing, which identifies CMC Dandeli as City Municipal Council, Dandeli."
+}
+
 ]
