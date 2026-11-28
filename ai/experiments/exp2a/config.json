@@ -1,0 +1,88 @@
+{
+    "experiment": "exp2a",
+    "description": "NIRVA Experiment 2A: LoRA fine-tune of Qwen2.5-0.5B-Instruct on the reviewed 44-example dataset, with training-fit evaluation after every epoch. CPU-only, float32. Training-fit scores are not generalization evidence.",
+    "base_model": {
+        "id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "path": "models/qwen2.5-0.5b-instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "weights_file": "model.safetensors",
+        "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+    },
+    "data": {
+        "train_file": "data/final_train.jsonl",
+        "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb",
+        "expected_examples": 44,
+        "expected_knowledge": 36,
+        "expected_behaviour": 8,
+        "validation_file": null,
+        "validation_note": "No validation split: every fact with two examples shares one answer and every behaviour scenario has one example, so any hold-out leaks or removes coverage. Use a fixed schedule; no checkpoint selection on data.",
+        "heldout_eval": {
+            "questions": "data/nirva_eval_v2.json",
+            "questions_sha256_lf": "c479d47445e840c0c34ae6344bf088b34def540087e56f224d941541156c83fe",
+            "grading": "data/nirva_eval_v2_grading.json",
+            "grading_sha256_lf": "a90fb169dde975cbf64b08c50fca8927b0652df46041eabf4ce89c467b10c0d0"
+        },
+        "comparison_eval": {
+            "questions": "data/nirva_eval.json",
+            "questions_sha256_lf": "9838c4bcdd8407f30028331eaa014a1bc63de5eac93dc52cdf0da024bf196349",
+            "note": "v1 is kept for comparison with the saved base-model baselines; Q1 and Q5 overlap training, so report them separately."
+        }
+    },
+    "prompt": {
+        "system_prompt": "canonical (pipeline_common.CANONICAL_SYSTEM_PROMPT); every training record must use it",
+        "chat_template": "tokenizer chat template of the base model",
+        "loss_on": "assistant tokens only (system and user tokens masked with -100)"
+    },
+    "method": "lora",
+    "lora": {
+        "r": 8,
+        "lora_alpha": 16,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+    },
+    "training": {
+        "device": "cpu",
+        "dtype": "float32",
+        "epochs": 8,
+        "per_step_batch_size": 1,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 0.0002,
+        "lr_schedule": "linear_decay_after_warmup",
+        "warmup_steps": 3,
+        "weight_decay": 0.0,
+        "max_grad_norm": 1.0,
+        "max_seq_length": 256,
+        "truncation": "forbidden: an example longer than max_seq_length stops the run",
+        "seed": 42,
+        "shuffle": "per-epoch permutation from a seeded generator"
+    },
+    "training_fit": {
+        "enabled": true,
+        "evaluation_type": "training_fit",
+        "results_root": "ai/evaluation/results/exp2a_training_fit",
+        "rubric_version": "exp2a-training-fit-v1",
+        "epoch_zero_baseline": false,
+        "abort_on_error": true,
+        "human_review_ids": [
+            "BEHAVIOUR004-50ae336f",
+            "BEHAVIOUR007-d28829c7"
+        ],
+        "generation": {
+            "do_sample": false,
+            "num_beams": 1,
+            "max_new_tokens": 200,
+            "repetition_penalty": 1.1,
+            "eos_token_ids": [151645, 151643],
+            "pad_token_id": 151643,
+            "note": "Greedy decoding matching evaluation v2. Training-fit scores are not held-out scores."
+        }
+    },
+    "output": {
+        "root": "models/experiments/exp2a",
+        "run_dir": "run-<UTC timestamp>, created fresh; never overwritten",
+        "save_adapter_every_epoch": true,
+        "log": "train_log.jsonl (one line per optimizer step)",
+        "manifest": "run_manifest.json (config, checksums, versions, hardware, timings)"
+    }
+}

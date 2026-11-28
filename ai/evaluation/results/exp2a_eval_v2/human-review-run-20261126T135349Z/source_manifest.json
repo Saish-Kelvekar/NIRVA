@@ -1,0 +1,96 @@
+{
+  "package": "exp2a_eval_v2_human_review",
+  "created_utc": "2026-11-26T14:07:50+00:00",
+  "source_run": "ai/evaluation/results/exp2a_eval_v2/run-20261126T135349Z",
+  "source_eval_timestamp_utc": "2026-11-26T13:59:07+00:00",
+  "source_eval_config": "C:\\Users\\ASUS\\OneDrive\\Desktop\\dandeli-ai\\ai\\experiments\\exp2a\\eval_v2_config.json",
+  "source_eval_config_sha256_lf": "b693c4a5d1cd39d51e2a3e958d543d43422950e9c805f4b98c5a20d086e6ea36",
+  "base_model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "path": "models/qwen2.5-0.5b-instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "data": {
+    "questions": "data/nirva_eval_v2.json",
+    "questions_sha256_lf": "c479d47445e840c0c34ae6344bf088b34def540087e56f224d941541156c83fe",
+    "grading": "data/nirva_eval_v2_grading.json",
+    "grading_sha256_lf": "a90fb169dde975cbf64b08c50fca8927b0652df46041eabf4ce89c467b10c0d0",
+    "train_file": "data/final_train.jsonl",
+    "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb",
+    "leakage": {
+      "eval_v2_overlaps": 0,
+      "eval_v1_overlaps": [
+        1,
+        5
+      ]
+    }
+  },
+  "prompt": {
+    "system_prompt": "You are NIRVA, a local assistant focused on Dandeli,\nUttara Kannada, Karnataka, India.\n\nAnswer using reliable information.\nDo not invent facts or add unsupported details.\nIf information is unavailable, acknowledge uncertainty.\nPolitely decline unrelated questions.",
+    "system_prompt_sha256": "8d77c0fa328934fcb18ab86abd1126d604ae79c4560308286ea3748fd496b2ea",
+    "format": "tokenizer.apply_chat_template([system, user], add_generation_prompt=True)"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 200,
+    "repetition_penalty": 1.1,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "questions": {
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "count": 11,
+    "total": 11,
+    "partial": false
+  },
+  "source_files_sha256": {
+    "automated_checks.json": "3676d4ca8ac9996dffa14b8732be517c0a433a6fddd2cfb21b0f8e950119f6e0",
+    "base_answers.json": "ae32d297718539bc2562bbdb0e4acd0d0173c01159db193a1906115330eee1b6",
+    "comparison_report.md": "fcb414d91624b07e1051f08e31613f2a7fb811b81e5b6b18ffa6ba9071665bf9",
+    "exp1_final_answers.json": "4acf2cc7cf0640555bc9188aa22e838ad27f973be74dbbdbc48756ca74d83edf",
+    "exp2a_epoch7_answers.json": "85c27210b699b1705139fadf8fda76cecbcc955266c2da76558311f43647f74d",
+    "exp2a_epoch8_answers.json": "0e575f0f6c5586d921461f74f7d1836bfd6e60f349254da7c8ffeec6b160d46c",
+    "human_review.json": "814e122320ceac723d6c96f03c8312c6ae600483fcfbdf4b87ba976d09dbe1b3",
+    "eval_manifest.json": "1dd63ec4e27d625e04a17709b24c8635235bf2a30f765da2962a9e47493e2773"
+  },
+  "source_outputs_sha256_match": true,
+  "answer_digests_by_blind_label": {
+    "Model A": "fc752b9ac472e1015485f042f199a46ca76cb63dc3a5944f0537042758be0acf",
+    "Model B": "a589cb976e9eaa3c4641cdaefd8e66176f269c358b492e8d8bc762004079bd3a",
+    "Model C": "38a39b67e00131a99b88e2f6676c73cfb730105c84bbfbdd19a14a2f0d45971c",
+    "Model D": "56a0dee703d8d750febb6c0d0f7a81e57ce7a98ca042999f09a08d2f93c0ed42"
+  },
+  "reproducibility_reference": {
+    "reference_manifest": "ai\\evaluation\\results\\exp1_eval_v2\\run-20261123T173711Z\\eval_manifest.json",
+    "expected": {
+      "base": "a589cb976e9eaa3c4641cdaefd8e66176f269c358b492e8d8bc762004079bd3a",
+      "exp1_final": "fc752b9ac472e1015485f042f199a46ca76cb63dc3a5944f0537042758be0acf"
+    },
+    "actual": {
+      "base": "a589cb976e9eaa3c4641cdaefd8e66176f269c358b492e8d8bc762004079bd3a",
+      "exp1_final": "fc752b9ac472e1015485f042f199a46ca76cb63dc3a5944f0537042758be0acf"
+    },
+    "matches": {
+      "base": true,
+      "exp1_final": true
+    }
+  },
+  "model_identities": "sealed in model_mapping.json"
+}

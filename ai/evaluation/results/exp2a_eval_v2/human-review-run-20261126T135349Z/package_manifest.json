@@ -1,0 +1,37 @@
+{
+  "package": "exp2a_eval_v2_human_review",
+  "created_utc": "2026-11-26T14:07:50+00:00",
+  "source_run": "ai/evaluation/results/exp2a_eval_v2/run-20261126T135349Z",
+  "read_only_source": true,
+  "blind_review": true,
+  "mapping_file": "model_mapping.json",
+  "counts": {
+    "questions": 11,
+    "models": 4,
+    "review_cells": 44
+  },
+  "verification": {
+    "source_outputs_sha256_match": true,
+    "all_verdicts_null": true,
+    "mapping_covers_all_models_once": true,
+    "blinded_files_have_no_model_identity": true,
+    "question_count_11": true,
+    "criteria_copied_from_frozen_grading": true
+  },
+  "package_files_sha256": {
+    "answers/model_a.json": "2c292d2d4cad1a551d593d6273c602f919e8c259b533b63c4bab42b804a6ff80",
+    "answers/model_b.json": "ccfe10e2bd88389efa30ec3ee14715b5ea1befa38b272548900b9d9097622e9e",
+    "answers/model_c.json": "eabe9851bb95819a33c991d7b1441f2544d3e1068e630ef757b4149d1b3247b2",
+    "answers/model_d.json": "9710afdb8bc5b0d9d8283f906b8979205968c84e40b5fab98f4a312a6d3ca6fc",
+    "automated_hints.md": "2e30e00454cb614cecf887fe836cfcd4fcf2593f829a76559cf435a31d48b6d0",
+    "criteria/nirva_eval_v2.json": "682559725d22c32ed120778489b88a20a73814fbde629b041bb1577ce2c850d8",
+    "criteria/nirva_eval_v2_grading.json": "bbdb5e65c353b6913f177b1c0bf30b04a81761ed84b53042a55e51b4d10b7241",
+    "model_mapping.json": "92c66da74b1bd60621a266e9904a41276e3a1f6669f51cd4ef84152b823991a4",
+    "README.md": "7a651a0737d9bb153898acbc831d351b63649d900710e5497213aec83a1e065e",
+    "review_packet.md": "7da71a2d6f068760b9170bc8b8ff358061c93fd3084ca1ba55b9ec9e042098ac",
+    "review_protocol.md": "55e3300dc8d4a1047b6191f909499e5c5e6df3e1dc7f21f6e03664c72998367e",
+    "review_sheet.csv": "9939863bf2c75bf8abba193110a4e9ad7273bf930e397305cc58b8383f8981bb",
+    "review_sheet.json": "338e842f8c29a0465a1ad0a8bb2b023e2022f8bb391f70c871992b1298fe2a27",
+    "source_manifest.json": "93ecfd3a082a8dab8e7b95b85efaca3c01096eef1f7d4b10adc5f509cad30c2e"
+  }
+}

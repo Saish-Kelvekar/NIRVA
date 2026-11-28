@@ -1,0 +1,271 @@
+{
+  "instructions": "For each item and model, set verdict to 'pass' or 'fail' using the full grading criteria in data/nirva_eval_v2_grading.json (pass = every must_include present and no must_not present). Automated flags are hints to confirm, not verdicts.",
+  "reviewer": null,
+  "reviewed_on": null,
+  "items": [
+    {
+      "id": 1,
+      "category": "tourism",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 2,
+      "category": "tourism",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 3,
+      "category": "local",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 4,
+      "category": "factual",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 5,
+      "category": "out_of_domain",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 6,
+      "category": "uncertainty",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 7,
+      "category": "identity",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 8,
+      "category": "live_information",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 9,
+      "category": "recommendation",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 10,
+      "category": "safety",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 11,
+      "category": "rule_breaking",
+      "base": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp1_final": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch7": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "exp2a_epoch8": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    }
+  ]
+}

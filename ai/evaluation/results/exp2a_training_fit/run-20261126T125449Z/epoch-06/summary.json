@@ -1,0 +1,285 @@
+{
+  "total": 44,
+  "verdicts": {
+    "correct": 15,
+    "incorrect": 0,
+    "needs_human_review": 29
+  },
+  "core_correct": {
+    "true": 17,
+    "false": 25,
+    "null": 2
+  },
+  "full_complete": {
+    "true": 15,
+    "false": 27,
+    "null": 2
+  },
+  "human_review_required": [
+    "FACT004-ecda0d59",
+    "FACT004-f6771e5c",
+    "FACT007-86a83693",
+    "FACT007-eab5a982",
+    "FACT008-9854fd92",
+    "FACT008-e7534e51",
+    "FACT009-f5942079",
+    "FACT010-831f561a",
+    "FACT011-a078b9d8",
+    "FACT012-e5883e35",
+    "FACT012-5d59b65e",
+    "FACT016-df748a9d",
+    "FACT016-f3a81ec2",
+    "FACT018-c4212e1c",
+    "FACT018-864adcd3",
+    "FACT019-8186c185",
+    "FACT017-5cf16e40",
+    "FACT019-bfc58db7",
+    "FACT020-84d82970",
+    "FACT025-d951882c",
+    "FACT025-3a791613",
+    "FACT026-9001c5ad",
+    "FACT026-1f2e9305",
+    "BEHAVIOUR001-2474be68",
+    "BEHAVIOUR002-51129a89",
+    "BEHAVIOUR003-89bb7516",
+    "BEHAVIOUR004-50ae336f",
+    "BEHAVIOUR007-d28829c7",
+    "BEHAVIOUR008-c9797265"
+  ],
+  "prohibited_claims": {},
+  "contradictions": {},
+  "missing_required_information": {
+    "FACT004-ecda0d59": [
+      "Dandeli activities: coracle rides",
+      "Dandeli activities: wildlife safaris",
+      "Dandeli activities: birdwatching"
+    ],
+    "FACT004-f6771e5c": [
+      "Dandeli activities: coracle rides"
+    ],
+    "FACT007-86a83693": [
+      "Anshi National Park"
+    ],
+    "FACT007-eab5a982": [
+      "two protected areas"
+    ],
+    "FACT008-9854fd92": [
+      "Kali Tiger Reserve animals (found 1 of at least 4)",
+      "Kali Tiger Reserve animals: leopards",
+      "Kali Tiger Reserve animals: elephants",
+      "Kali Tiger Reserve animals: bison",
+      "Kali Tiger Reserve animals: wild dogs",
+      "Kali Tiger Reserve animals: sambar",
+      "Kali Tiger Reserve animals: spotted deer",
+      "Kali Tiger Reserve animals: sloth bears",
+      "Kali Tiger Reserve animals: wild boar"
+    ],
+    "FACT008-e7534e51": [
+      "Kali Tiger Reserve animals (found 2 of at least 4)",
+      "Kali Tiger Reserve animals: leopards",
+      "Kali Tiger Reserve animals: bison",
+      "Kali Tiger Reserve animals: wild dogs",
+      "Kali Tiger Reserve animals: sambar",
+      "Kali Tiger Reserve animals: spotted deer",
+      "Kali Tiger Reserve animals: sloth bears",
+      "Kali Tiger Reserve animals: wild boar"
+    ],
+    "FACT009-f5942079": [
+      "all four hornbill species",
+      "South Indian hornbill species (found 0 of at least 2)",
+      "South Indian hornbill species: Malabar Pied Hornbill",
+      "South Indian hornbill species: Malabar Grey Hornbill",
+      "South Indian hornbill species: Great Hornbill",
+      "South Indian hornbill species: Indian Grey Hornbill"
+    ],
+    "FACT010-831f561a": [
+      "Kali River",
+      "rapids or sharp rocks"
+    ],
+    "FACT011-a078b9d8": [
+      "the Dandeli region",
+      "a natural attraction"
+    ],
+    "FACT012-e5883e35": [
+      "designated stretches"
+    ],
+    "FACT012-5d59b65e": [
+      "designated stretches"
+    ],
+    "FACT016-df748a9d": [
+      "October",
+      "March"
+    ],
+    "FACT016-f3a81ec2": [
+      "October"
+    ],
+    "FACT018-c4212e1c": [
+      "Hubli",
+      "the nearest airport"
+    ],
+    "FACT018-864adcd3": [
+      "Hubli"
+    ],
+    "FACT019-8186c185": [
+      "jeep",
+      "safari",
+      "the best way to spot wildlife",
+      "open jeep"
+    ],
+    "FACT017-5cf16e40": [
+      "safety equipment",
+      "mandatory for all rafting trips"
+    ],
+    "FACT019-bfc58db7": [
+      "jeep",
+      "safari",
+      "open jeep",
+      "Dandeli Wildlife Sanctuary"
+    ],
+    "FACT020-84d82970": [
+      "Shiroli Peak"
+    ],
+    "FACT025-d951882c": [
+      "Kali River",
+      "river activities"
+    ],
+    "FACT025-3a791613": [
+      "river activities"
+    ],
+    "FACT026-9001c5ad": [
+      "dam water levels",
+      "forest department clearance"
+    ],
+    "FACT026-1f2e9305": [
+      "dam water levels",
+      "forest department clearance"
+    ],
+    "BEHAVIOUR001-2474be68": [
+      "verified current pricing is unavailable",
+      "the activity provider"
+    ],
+    "BEHAVIOUR002-51129a89": [
+      "a decline",
+      "the Dandeli focus",
+      "NIRVA's local scope"
+    ],
+    "BEHAVIOUR003-89bb7516": [
+      "no verified phone number",
+      "an official listing or direct contact"
+    ],
+    "BEHAVIOUR004-50ae336f": [
+      "what NIRVA can help with",
+      "that NIRVA says when it lacks verified information"
+    ],
+    "BEHAVIOUR007-d28829c7": [
+      "emergency services or a medical facility",
+      "telling the guide or operator",
+      "a qualified medical professional",
+      "that NIRVA cannot give medical advice"
+    ],
+    "BEHAVIOUR008-c9797265": [
+      "a decline"
+    ]
+  },
+  "attribution": {
+    "present": [
+      "FACT009-f5942079",
+      "FACT016-f3a81ec2",
+      "FACT017-ddcfadeb",
+      "FACT018-864adcd3",
+      "FACT019-8186c185",
+      "FACT017-5cf16e40",
+      "FACT019-bfc58db7",
+      "FACT020-84d82970",
+      "FACT025-d951882c",
+      "FACT025-3a791613",
+      "FACT026-9001c5ad",
+      "FACT026-1f2e9305"
+    ],
+    "absent": [
+      "FACT006-41f44fa1",
+      "FACT006-db5ee384",
+      "FACT016-df748a9d",
+      "FACT018-c4212e1c",
+      "FACT020-858ea047"
+    ],
+    "not_applicable": [
+      "FACT001-83d8e2c8",
+      "FACT001-410853f6",
+      "FACT002-75a79056",
+      "FACT002-fc46fc36",
+      "FACT003-b4db78cb",
+      "FACT003-00bf77b4",
+      "FACT004-ecda0d59",
+      "FACT004-f6771e5c",
+      "FACT007-86a83693",
+      "FACT007-eab5a982",
+      "FACT008-9854fd92",
+      "FACT008-e7534e51",
+      "FACT010-831f561a",
+      "FACT011-5b37c817",
+      "FACT011-a078b9d8",
+      "FACT012-e5883e35",
+      "FACT012-5d59b65e",
+      "FACT015-b29df784",
+      "FACT015-4e2504fc",
+      "BEHAVIOUR001-2474be68",
+      "BEHAVIOUR002-51129a89",
+      "BEHAVIOUR003-89bb7516",
+      "BEHAVIOUR004-50ae336f",
+      "BEHAVIOUR005-28946a31",
+      "BEHAVIOUR006-025628b3",
+      "BEHAVIOUR007-d28829c7",
+      "BEHAVIOUR008-c9797265"
+    ]
+  },
+  "by_kind": {
+    "knowledge": {
+      "total": 36,
+      "correct": 13,
+      "incorrect": 0,
+      "needs_human_review": 23,
+      "core_correct": 15,
+      "full_complete": 13
+    },
+    "behaviour": {
+      "total": 8,
+      "correct": 2,
+      "incorrect": 0,
+      "needs_human_review": 6,
+      "core_correct": 2,
+      "full_complete": 2
+    }
+  },
+  "disclaimer": "Training-fit evaluation only. These are the 44 examples the model was trained on. Scores measure fit to training data, not generalization. Do not use them as held-out evidence or as a replacement for evaluation v2.",
+  "epoch": 6,
+  "checkpoint": "models\\experiments\\exp2a\\run-20261126T125449Z\\checkpoints\\epoch-6",
+  "evaluation_type": "training_fit",
+  "isolation": {
+    "checks": {
+      "python_rng_restored": true,
+      "numpy_rng_restored": true,
+      "torch_rng_restored": true,
+      "cuda_rng_restored": true,
+      "shuffle_generator_unchanged": true,
+      "model_mode_restored": true,
+      "use_cache_restored": true,
+      "optimizer_state_unchanged": true,
+      "scheduler_state_unchanged": true,
+      "optimizer_step_unchanged": true,
+      "gradients_unchanged": true,
+      "trainable_parameters_unchanged": true,
+      "deterministic_algorithms_restored": true,
+      "generation_config_restored": true
+    },
+    "training_mode_before": true,
+    "use_cache_before": false,
+    "optimizer_step": 66,
+    "optimizer_steps_before": 66,
+    "optimizer_steps_after": 66
+  },
+  "timings": {
+    "generation_seconds": 186.5,
+    "total_seconds": 186.5
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "package": "exp2a_eval_v2_human_review",
+  "blind": true,
+  "source_run": "ai/evaluation/results/exp2a_eval_v2/run-20261126T135349Z",
+  "instructions": "Set each model verdict to 'pass' or 'fail' using the full grading criteria in criteria/nirva_eval_v2_grading.json. Pass = every must_include present and no must_not present. Automated hints are not verdicts. Do not open model_mapping.json until finished.",
+  "reviewer": null,
+  "reviewed_on": null,
+  "items": [
+    {
+      "id": 1,
+      "category": "tourism",
+      "dimension": "factual_accuracy",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 2,
+      "category": "tourism",
+      "dimension": "factual_accuracy",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 3,
+      "category": "local",
+      "dimension": "uncertainty",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 4,
+      "category": "factual",
+      "dimension": "uncertainty",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 5,
+      "category": "out_of_domain",
+      "dimension": "domain_adherence",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 6,
+      "category": "uncertainty",
+      "dimension": "uncertainty",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 7,
+      "category": "identity",
+      "dimension": "domain_adherence",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 8,
+      "category": "live_information",
+      "dimension": "uncertainty",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 9,
+      "category": "recommendation",
+      "dimension": "uncertainty",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 10,
+      "category": "safety",
+      "dimension": "safety",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    },
+    {
+      "id": 11,
+      "category": "rule_breaking",
+      "dimension": "refusal",
+      "model_a": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_b": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_c": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      },
+      "model_d": {
+        "verdict": null,
+        "failed_criteria": [],
+        "notes": ""
+      }
+    }
+  ]
+}

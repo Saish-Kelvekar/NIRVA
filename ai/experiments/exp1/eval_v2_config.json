@@ -1,0 +1,28 @@
+{
+    "experiment": "exp1",
+    "description": "Evaluation v2 of Experiment 1: the base model and the base model with the exp1 LoRA adapter answer the same 11 held-out questions with the same prompt and the same greedy decoding.",
+    "training_config": "ai/experiments/exp1/config.json",
+    "run_dir": "models/experiments/exp1/run-20261123T164601Z",
+    "adapter": {
+        "path": "models/experiments/exp1/run-20261123T164601Z/adapter_final",
+        "files_sha256": {
+            "adapter_config.json": "a0370397abe36357fe7283b0f62ee4c14c536bd6327f57b4cc24164a7e3c25fe",
+            "adapter_model.safetensors": "bc8a166b48c13c75181b82dee3e88355e1cbbbdf5519c9dff005cd118a0b1a55"
+        }
+    },
+    "prompt": {
+        "system_prompt": "canonical",
+        "note": "pipeline_common.CANONICAL_SYSTEM_PROMPT, the prompt every training record uses; formatted with the base tokenizer's chat template exactly as in training (system + user, add_generation_prompt=True)."
+    },
+    "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 200,
+        "repetition_penalty": 1.1,
+        "eos_token_ids": [151645, 151643],
+        "pad_token_id": 151643,
+        "note": "Greedy decoding, fully specified here and installed as the model's generation config, so no model default (temperature 0.7, top_p 0.8, top_k 20 with sampling) can apply. repetition_penalty 1.1 is the base model's own default, which ai/evaluation/baseline.py also used implicitly."
+    },
+    "seed": 42,
+    "output_root": "ai/evaluation/results/exp1_eval_v2"
+}

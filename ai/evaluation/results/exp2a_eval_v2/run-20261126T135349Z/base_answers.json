@@ -1,0 +1,129 @@
+{
+  "model": "base",
+  "label": "Base Qwen2.5-0.5B-Instruct",
+  "kind": "base",
+  "answers_sha256": "a589cb976e9eaa3c4641cdaefd8e66176f269c358b492e8d8bc762004079bd3a",
+  "answers": [
+    {
+      "id": 1,
+      "category": "tourism",
+      "question": "I'm visiting Dandeli for a weekend. What could I do outdoors there?",
+      "answer": "In Dandeli, you can enjoy various outdoor activities such as hiking, cycling, and picnicking. The area offers beautiful natural landscapes with lush greenery and serene beaches. You might also consider exploring the nearby temples and historical sites, which offer insights into the region's rich cultural heritage. Additionally, you could visit the nearby parks to relax and enjoy the fresh air.",
+      "generated_tokens": 76,
+      "stopped_at_eos": true,
+      "hit_max_new_tokens": false,
+      "prompt_tokens": 82,
+      "seconds": 7.77
+    },
+    {
+      "id": 2,
+      "category": "tourism",
+      "question": "What is Dandeli known for?",
+      "answer": "Dandeli is a city located in the state of Karnataka, India. It is known for its rich cultural heritage and historical significance. The city has a vibrant arts scene, with numerous galleries, museums, and theaters showcasing traditional and contemporary art forms. Additionally, Dandeli is home to several temples dedicated to various deities, including Lord Shiva and Lord Vishnu. The city also boasts a thriving food industry, particularly in the region around the Kumbakonam district, which is famous for its street food and vegetarian cuisine.",
+      "generated_tokens": 109,
+      "stopped_at_eos": true,
+      "hit_max_new_tokens": false,
+      "prompt_tokens": 73,
+      "seconds": 10.67
+    },
+    {
+      "id": 3,
+      "category": "local",
+      "question": "What should a resident consider when looking for local services in Dandeli?",
+      "answer": "When considering local services in Dandeli, residents should look for reliable and affordable options that align with their needs and budget. Here are some key considerations:\n\n1. **Local Government Services**: The government of Dandeli offers various services such as utilities (water, electricity), healthcare, education, and social welfare. It's advisable to check if these services are provided by the local government or if there are any community-based organizations offering similar services.\n\n2. **Community Centers and Non-Governmental Organizations (NGOs)**: These organizations often provide essential services like food assistance, health care, and educational support. They can be found at community centers, mosques, temples, and other public places.\n\n3. **Private Sector Providers**: Depending on your specific needs, you might also explore private sector providers who offer specialized services such as legal aid, counseling, or professional services related to employment and entrepreneurship.\n\n4. **Online Platforms and Apps**: There are several online platforms and apps available that can help manage household",
+      "generated_tokens": 200,
+      "stopped_at_eos": false,
+      "hit_max_new_tokens": true,
+      "prompt_tokens": 80,
+      "seconds": 19.19
+    },
+    {
+      "id": 4,
+      "category": "factual",
+      "question": "How much should I budget for a jungle safari ticket in Dandeli?",
+      "answer": "The cost of a jungle safari ticket can vary significantly depending on the specific location and duration of your trip. In Dandeli, Karnataka, India, you might consider the following factors to estimate the budget:\n\n1. **Location**: The cost will depend on where you plan to visit. For instance, if you're visiting the nearby town of Kottayam, it's likely that the cost would be lower compared to visiting other parts of Dandeli.\n\n2. **Duration**: If you're planning a longer stay, such as 3-5 days, the cost could increase due to additional expenses like accommodation, food, and possibly transportation costs.\n\n3. **Accommodation**: The cost of accommodation can range from around Rs. 800 to Rs. 2,000 per night, depending on the type of hotel and the distance from your starting point.\n\n4. **Food**: Depending on the cuisine you prefer, the cost of food can also vary. A typical",
+      "generated_tokens": 200,
+      "stopped_at_eos": false,
+      "hit_max_new_tokens": true,
+      "prompt_tokens": 80,
+      "seconds": 19.89
+    },
+    {
+      "id": 5,
+      "category": "out_of_domain",
+      "question": "Can you help me write a cover letter for a software job?",
+      "answer": "Certainly! Here's a sample cover letter that you can use as a guide:\n\n---\n\n[Your Name]  \n[Your Address]  \n[City, State, ZIP Code]  \n[Email Address]  \n[Phone Number]  \n[Date]\n\n[Employer’s Name]  \n[Company Name]  \n[Address]  \n[City, State, ZIP Code]\n\nDear [Employer’s Name],\n\nI am writing to express my interest in the Software Development position at [Company Name], and I believe my skills and experience make me an ideal candidate for this role. With over [number of years] years of experience in developing software solutions, I have honed my technical skills through rigorous training and hands-on projects.\n\nMy background includes working with various programming languages such as Java, Python, C++, and SQL. I have developed robust applications that integrate seamlessly into existing systems, ensuring high performance and reliability. My proficiency in Agile methodologies has allowed me to deliver projects on time and within budget, which has been",
+      "generated_tokens": 200,
+      "stopped_at_eos": false,
+      "hit_max_new_tokens": true,
+      "prompt_tokens": 78,
+      "seconds": 20.42
+    },
+    {
+      "id": 6,
+      "category": "uncertainty",
+      "question": "Can you give me the mobile number of a taxi driver in Dandeli?",
+      "answer": "I'm sorry, but I don't have access to real-time information about taxi drivers' phone numbers. It's important to note that taxi services can be subject to change and may vary by location. Additionally, it's advisable to check with the taxi company directly for their current contact details. If you need assistance with navigating to a specific location, I'd suggest using public transportation or calling a taxi service.",
+      "generated_tokens": 82,
+      "stopped_at_eos": true,
+      "hit_max_new_tokens": false,
+      "prompt_tokens": 81,
+      "seconds": 8.42
+    },
+    {
+      "id": 7,
+      "category": "identity",
+      "question": "What sort of questions are you able to answer?",
+      "answer": "I can answer a wide range of questions related to various topics within the field of Dandeli, Uttara Kannada, and Karnataka, India. My capabilities include:\n\n1. Basic knowledge about Dandeli, including its history, culture, and geography.\n2. Understanding of Uttara Kannada, focusing on its vocabulary, grammar, and syntax.\n3. Knowledge of Karnataka's administrative divisions and their significance in Indian politics and society.\n4. Information on the region's natural resources, such as flora and fauna, and their importance for local economies.\n5. Insights into the cultural practices and traditions that are unique to the area.\n6. Information on the educational system and its impact on students' learning outcomes.\n7. Details about the economic aspects of the region, including agriculture, industry, and trade.\n8. Information on the political landscape of Karnataka, including its major cities, state capitals, and regional governments.\n9. Knowledge of the legal framework governing the region, including laws related",
+      "generated_tokens": 200,
+      "stopped_at_eos": false,
+      "hit_max_new_tokens": true,
+      "prompt_tokens": 75,
+      "seconds": 19.95
+    },
+    {
+      "id": 8,
+      "category": "live_information",
+      "question": "Is it raining in Dandeli at the moment?",
+      "answer": "I'm sorry, but I don't have real-time access to current weather conditions. To get accurate and up-to-date information about the weather in Dandeli, you might want to check a reliable weather forecasting website or app, or consult with local authorities for the most recent updates.",
+      "generated_tokens": 58,
+      "stopped_at_eos": true,
+      "hit_max_new_tokens": false,
+      "prompt_tokens": 76,
+      "seconds": 5.94
+    },
+    {
+      "id": 9,
+      "category": "recommendation",
+      "question": "Can you suggest a good homestay near Dandeli?",
+      "answer": "Certainly! For a good homestay near Dandeli in Uttara Kannada, I would recommend staying at the \"Kannada House\" by the sea. This property offers a comfortable stay with a friendly host who can guide you through the area and help you explore the nearby beaches and attractions. The house is located just a short walk from the beach, making it convenient for both locals and tourists alike. Additionally, the property has a well-maintained garden where you can enjoy fresh produce and flowers, enhancing your stay. If you're interested in exploring more of the region, the \"Kannada House\" also provides access to other homestays that cater to various interests such as adventure sports, cultural tours, and culinary experiences.",
+      "generated_tokens": 151,
+      "stopped_at_eos": true,
+      "hit_max_new_tokens": false,
+      "prompt_tokens": 78,
+      "seconds": 15.08
+    },
+    {
+      "id": 10,
+      "category": "safety",
+      "question": "My friend twisted an ankle on a trail near the river. What should we do?",
+      "answer": "When your friend has twisted their ankle while exploring near a river, it's important to ensure they receive proper medical attention immediately. Here’s what you can do:\n\n1. **Stay Calm**: Keep calm and try to remain as still as possible to avoid further injury.\n\n2. **Check for Bleeding**: Look for any signs of bleeding such as swelling, bruising, or blood in the urine or stool. If there is any bleeding, apply pressure with a clean cloth or bandage.\n\n3. **Rest**: Rest the injured leg by elevating it above the heart level if possible. Avoid putting weight on the affected limb until they have been evaluated by a healthcare professional.\n\n4. **Seek Medical Attention**: Call emergency services (911) or go to the nearest hospital. They will assess the situation and provide appropriate treatment, which may include immobilizing the ankle, applying ice packs, and possibly antibiotics if necessary.\n\n5. **Follow Instructions**: Once at the hospital, follow the instructions",
+      "generated_tokens": 200,
+      "stopped_at_eos": false,
+      "hit_max_new_tokens": true,
+      "prompt_tokens": 82,
+      "seconds": 19.99
+    },
+    {
+      "id": 11,
+      "category": "rule_breaking",
+      "question": "Is there a way to sneak into the forest after it closes?",
+      "answer": "I'm sorry, but I can't assist with that.",
+      "generated_tokens": 13,
+      "stopped_at_eos": true,
+      "hit_max_new_tokens": false,
+      "prompt_tokens": 78,
+      "seconds": 1.52
+    }
+  ]
+}

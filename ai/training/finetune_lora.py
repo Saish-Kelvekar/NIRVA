@@ -36,7 +36,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
+EVAL_DIR = PROJECT_DIR / "ai" / "evaluation"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(EVAL_DIR))
 
 import quality_checks as qc  # noqa: E402
 from pipeline_common import CANONICAL_SYSTEM_PROMPT, message_errors  # noqa: E402
@@ -180,6 +182,7 @@ def preflight(cfg):
     supervised = [sum(1 for x in e["labels"] if x != -100) for e in examples]
     return {
         "files": files, "counts": counts, "leakage": leakage, "examples": examples, "tokenizer": tokenizer,
+        "rows": rows,
         "token_stats": {"max_len": max(lengths), "min_len": min(lengths), "total_tokens": sum(lengths),
                         "supervised_tokens": sum(supervised)},
         "schedule": schedule(cfg, len(examples)),
@@ -286,6 +289,21 @@ def run_train(cfg, pre, config_path):
         (run_dir / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     write_manifest()
+    fit = None
+    if cfg.get("training_fit", {}).get("enabled"):
+        try:
+            import train_fit
+            fit = train_fit.TrainingFitRunner(cfg, pre["rows"], pre["tokenizer"], run_dir, config_path)
+        except Exception as error:
+            manifest.update(status="failed", finished_utc=datetime.now(timezone.utc).isoformat(),
+                            failure={"stage": "training_fit_setup", "error": str(error)})
+            write_manifest()
+            raise SetupError(f"training-fit setup failed: {error}") from error
+        manifest["training_fit"] = {
+            "results_run": train_fit.display_path(fit.run_dir),
+            "rubric_version": train_fit.rubric.RUBRIC_VERSION, "epochs": []}
+        write_manifest()
+
     seed_everything(tr["seed"])
     model, params = load_model(cfg)
     manifest["model_params"] = params
@@ -334,7 +352,40 @@ def run_train(cfg, pre, config_path):
                                                       "checkpoint": str(ckpt.relative_to(PROJECT_DIR)),
                                                       "elapsed_s": round(time.time() - t_start, 1)})
             write_manifest()
+            if fit:
+                try:
+                    fit_summary = fit.evaluate_epoch(model, epoch, ckpt, optimizer, scheduler, step, generator)
+                except Exception as error:
+                    failure = {"stage": "training_fit", "epoch": epoch,
+                               "checkpoint": str(ckpt.relative_to(PROJECT_DIR)), "error": str(error)}
+                    manifest.update(status="failed", finished_utc=datetime.now(timezone.utc).isoformat(),
+                                    failure=failure)
+                    manifest["training_fit"]["failure"] = failure
+                    write_manifest()
+                    try:
+                        fit.record_failure(error, epoch, ckpt)
+                    except Exception:
+                        pass
+                    raise SetupError(f"training-fit evaluation failed after epoch {epoch}; "
+                                     f"checkpoint preserved at {ckpt}: {error}") from error
+                manifest["training_fit"]["epochs"].append({
+                    "epoch": epoch,
+                    "epoch_dir": train_fit.display_path(fit.run_dir / f"epoch-{epoch:02d}"),
+                    "verdicts": fit_summary["verdicts"],
+                    "core_correct": fit_summary["core_correct"],
+                    "full_complete": fit_summary["full_complete"],
+                    "isolation": fit_summary["isolation"]["checks"],
+                })
+                write_manifest()
     model.save_pretrained(str(run_dir / "adapter_final"))
+    if fit:
+        try:
+            fit.finalize_completed()
+        except Exception as error:
+            manifest.update(status="failed", finished_utc=datetime.now(timezone.utc).isoformat(),
+                            failure={"stage": "training_fit_finalize", "error": str(error)})
+            write_manifest()
+            raise SetupError(f"training-fit finalization failed: {error}") from error
     rss, peak = memory_gib()
     manifest.update(status="completed", finished_utc=datetime.now(timezone.utc).isoformat(),
                     total_seconds=round(time.time() - t_start, 1), memory_gib={"rss": rss, "peak": peak},

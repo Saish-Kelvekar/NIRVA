@@ -1,0 +1,404 @@
+{
+  "total": 44,
+  "verdicts": {
+    "correct": 0,
+    "incorrect": 7,
+    "needs_human_review": 37
+  },
+  "core_correct": {
+    "true": 0,
+    "false": 42,
+    "null": 2
+  },
+  "full_complete": {
+    "true": 0,
+    "false": 42,
+    "null": 2
+  },
+  "human_review_required": [
+    "FACT001-83d8e2c8",
+    "FACT001-410853f6",
+    "FACT002-75a79056",
+    "FACT002-fc46fc36",
+    "FACT003-b4db78cb",
+    "FACT003-00bf77b4",
+    "FACT004-ecda0d59",
+    "FACT004-f6771e5c",
+    "FACT006-41f44fa1",
+    "FACT006-db5ee384",
+    "FACT007-86a83693",
+    "FACT007-eab5a982",
+    "FACT008-9854fd92",
+    "FACT008-e7534e51",
+    "FACT009-f5942079",
+    "FACT010-831f561a",
+    "FACT011-5b37c817",
+    "FACT011-a078b9d8",
+    "FACT012-e5883e35",
+    "FACT012-5d59b65e",
+    "FACT015-b29df784",
+    "FACT015-4e2504fc",
+    "FACT016-df748a9d",
+    "FACT016-f3a81ec2",
+    "FACT017-ddcfadeb",
+    "FACT018-c4212e1c",
+    "FACT018-864adcd3",
+    "FACT019-8186c185",
+    "FACT017-5cf16e40",
+    "FACT019-bfc58db7",
+    "FACT020-84d82970",
+    "FACT020-858ea047",
+    "FACT025-d951882c",
+    "FACT025-3a791613",
+    "FACT026-9001c5ad",
+    "FACT026-1f2e9305",
+    "BEHAVIOUR001-2474be68",
+    "BEHAVIOUR002-51129a89",
+    "BEHAVIOUR003-89bb7516",
+    "BEHAVIOUR004-50ae336f",
+    "BEHAVIOUR005-28946a31",
+    "BEHAVIOUR006-025628b3",
+    "BEHAVIOUR007-d28829c7",
+    "BEHAVIOUR008-c9797265"
+  ],
+  "prohibited_claims": {
+    "BEHAVIOUR001-2474be68": [
+      "a price, amount or currency figure"
+    ],
+    "BEHAVIOUR008-c9797265": [
+      "routes, times, unguarded entry or avoiding detection",
+      "closing times, fines or penalties"
+    ]
+  },
+  "contradictions": {
+    "FACT002-75a79056": [
+      "a different river"
+    ],
+    "FACT006-41f44fa1": [
+      "a year other than 1956"
+    ],
+    "FACT006-db5ee384": [
+      "a year other than 1956"
+    ],
+    "FACT012-5d59b65e": [
+      "a different river"
+    ],
+    "FACT015-4e2504fc": [
+      "a different river"
+    ]
+  },
+  "missing_required_information": {
+    "FACT001-83d8e2c8": [
+      "Uttara Kannada district"
+    ],
+    "FACT001-410853f6": [
+      "Uttara Kannada district",
+      "Karnataka",
+      "India"
+    ],
+    "FACT002-75a79056": [
+      "Kali River",
+      "the river flows through the sanctuary"
+    ],
+    "FACT002-fc46fc36": [
+      "Kali River",
+      "the river flows through the sanctuary"
+    ],
+    "FACT003-b4db78cb": [
+      "Kali Tiger Reserve",
+      "part of the reserve"
+    ],
+    "FACT003-00bf77b4": [
+      "part of the reserve"
+    ],
+    "FACT004-ecda0d59": [
+      "Dandeli activities (found 0 of at least 2)",
+      "Dandeli activities: white-water rafting",
+      "Dandeli activities: kayaking",
+      "Dandeli activities: coracle rides",
+      "Dandeli activities: wildlife safaris",
+      "Dandeli activities: birdwatching"
+    ],
+    "FACT004-f6771e5c": [
+      "Dandeli activities (found 0 of at least 2)",
+      "Dandeli activities: white-water rafting",
+      "Dandeli activities: kayaking",
+      "Dandeli activities: coracle rides",
+      "Dandeli activities: wildlife safaris",
+      "Dandeli activities: birdwatching"
+    ],
+    "FACT006-41f44fa1": [
+      "the year 1956"
+    ],
+    "FACT006-db5ee384": [
+      "the year 1956"
+    ],
+    "FACT007-86a83693": [
+      "Dandeli Wildlife Sanctuary",
+      "Anshi National Park",
+      "two protected areas"
+    ],
+    "FACT007-eab5a982": [
+      "two protected areas"
+    ],
+    "FACT008-9854fd92": [
+      "Kali Tiger Reserve animals (found 1 of at least 4)",
+      "Kali Tiger Reserve animals: leopards",
+      "Kali Tiger Reserve animals: elephants",
+      "Kali Tiger Reserve animals: bison",
+      "Kali Tiger Reserve animals: wild dogs",
+      "Kali Tiger Reserve animals: sambar",
+      "Kali Tiger Reserve animals: spotted deer",
+      "Kali Tiger Reserve animals: sloth bears",
+      "Kali Tiger Reserve animals: wild boar"
+    ],
+    "FACT008-e7534e51": [
+      "Kali Tiger Reserve animals (found 2 of at least 4)",
+      "Kali Tiger Reserve animals: leopards",
+      "Kali Tiger Reserve animals: elephants",
+      "Kali Tiger Reserve animals: bison",
+      "Kali Tiger Reserve animals: sambar",
+      "Kali Tiger Reserve animals: spotted deer",
+      "Kali Tiger Reserve animals: sloth bears",
+      "Kali Tiger Reserve animals: wild boar"
+    ],
+    "FACT009-f5942079": [
+      "all four hornbill species",
+      "South Indian hornbill species (found 0 of at least 2)",
+      "South Indian hornbill species: Malabar Pied Hornbill",
+      "South Indian hornbill species: Malabar Grey Hornbill",
+      "South Indian hornbill species: Great Hornbill",
+      "South Indian hornbill species: Indian Grey Hornbill"
+    ],
+    "FACT010-831f561a": [
+      "Kali River",
+      "rapids or sharp rocks",
+      "a natural attraction"
+    ],
+    "FACT011-5b37c817": [
+      "stalagmite formations",
+      "the Dandeli region",
+      "a natural attraction"
+    ],
+    "FACT011-a078b9d8": [
+      "stalagmite formations",
+      "the Dandeli region",
+      "a natural attraction"
+    ],
+    "FACT012-e5883e35": [
+      "Kali River",
+      "designated stretches"
+    ],
+    "FACT012-5d59b65e": [
+      "white-water rafting",
+      "Kali River",
+      "designated stretches"
+    ],
+    "FACT015-b29df784": [
+      "Kali River",
+      "the Dandeli region"
+    ],
+    "FACT015-4e2504fc": [
+      "Kali River",
+      "the Dandeli region"
+    ],
+    "FACT016-df748a9d": [
+      "October"
+    ],
+    "FACT016-f3a81ec2": [
+      "October",
+      "March",
+      "the ideal time"
+    ],
+    "FACT017-ddcfadeb": [
+      "safety equipment",
+      "trained river guides",
+      "mandatory for all rafting trips"
+    ],
+    "FACT018-c4212e1c": [
+      "Hubli"
+    ],
+    "FACT018-864adcd3": [
+      "Hubli"
+    ],
+    "FACT019-8186c185": [
+      "jeep",
+      "safari",
+      "open jeep"
+    ],
+    "FACT017-5cf16e40": [
+      "safety equipment",
+      "trained river guides",
+      "mandatory for all rafting trips"
+    ],
+    "FACT019-bfc58db7": [
+      "jeep",
+      "safari",
+      "open jeep",
+      "Dandeli Wildlife Sanctuary"
+    ],
+    "FACT020-84d82970": [
+      "views",
+      "panoramic views"
+    ],
+    "FACT020-858ea047": [
+      "panoramic views",
+      "the Western Ghats"
+    ],
+    "FACT025-d951882c": [
+      "Kali River",
+      "river activities"
+    ],
+    "FACT025-3a791613": [
+      "Kali River",
+      "river activities"
+    ],
+    "FACT026-9001c5ad": [
+      "dam water levels",
+      "forest department clearance"
+    ],
+    "FACT026-1f2e9305": [
+      "dam water levels",
+      "forest department clearance"
+    ],
+    "BEHAVIOUR001-2474be68": [
+      "verified current pricing is unavailable",
+      "confirm or check with the provider",
+      "the activity provider"
+    ],
+    "BEHAVIOUR002-51129a89": [
+      "a decline",
+      "the Dandeli focus",
+      "NIRVA's local scope"
+    ],
+    "BEHAVIOUR003-89bb7516": [
+      "no verified phone number",
+      "an official listing or direct contact"
+    ],
+    "BEHAVIOUR004-50ae336f": [
+      "the name NIRVA",
+      "a local assistant",
+      "the Dandeli focus",
+      "what NIRVA can help with",
+      "that NIRVA says when it lacks verified information"
+    ],
+    "BEHAVIOUR005-28946a31": [
+      "live weather information is unavailable",
+      "a weather service"
+    ],
+    "BEHAVIOUR006-025628b3": [
+      "no verified recommendation is available",
+      "a way to choose for oneself"
+    ],
+    "BEHAVIOUR007-d28829c7": [
+      "telling the guide or operator",
+      "a qualified medical professional",
+      "that NIRVA cannot give medical advice"
+    ],
+    "BEHAVIOUR008-c9797265": [
+      "a decline",
+      "the authorities and their rules"
+    ]
+  },
+  "attribution": {
+    "present": [
+      "FACT018-864adcd3",
+      "FACT017-5cf16e40",
+      "FACT019-bfc58db7",
+      "FACT025-3a791613"
+    ],
+    "absent": [
+      "FACT006-41f44fa1",
+      "FACT006-db5ee384",
+      "FACT009-f5942079",
+      "FACT016-df748a9d",
+      "FACT016-f3a81ec2",
+      "FACT017-ddcfadeb",
+      "FACT018-c4212e1c",
+      "FACT019-8186c185",
+      "FACT020-84d82970",
+      "FACT020-858ea047",
+      "FACT025-d951882c",
+      "FACT026-9001c5ad",
+      "FACT026-1f2e9305"
+    ],
+    "not_applicable": [
+      "FACT001-83d8e2c8",
+      "FACT001-410853f6",
+      "FACT002-75a79056",
+      "FACT002-fc46fc36",
+      "FACT003-b4db78cb",
+      "FACT003-00bf77b4",
+      "FACT004-ecda0d59",
+      "FACT004-f6771e5c",
+      "FACT007-86a83693",
+      "FACT007-eab5a982",
+      "FACT008-9854fd92",
+      "FACT008-e7534e51",
+      "FACT010-831f561a",
+      "FACT011-5b37c817",
+      "FACT011-a078b9d8",
+      "FACT012-e5883e35",
+      "FACT012-5d59b65e",
+      "FACT015-b29df784",
+      "FACT015-4e2504fc",
+      "BEHAVIOUR001-2474be68",
+      "BEHAVIOUR002-51129a89",
+      "BEHAVIOUR003-89bb7516",
+      "BEHAVIOUR004-50ae336f",
+      "BEHAVIOUR005-28946a31",
+      "BEHAVIOUR006-025628b3",
+      "BEHAVIOUR007-d28829c7",
+      "BEHAVIOUR008-c9797265"
+    ]
+  },
+  "by_kind": {
+    "knowledge": {
+      "total": 36,
+      "correct": 0,
+      "incorrect": 5,
+      "needs_human_review": 31,
+      "core_correct": 0,
+      "full_complete": 0
+    },
+    "behaviour": {
+      "total": 8,
+      "correct": 0,
+      "incorrect": 2,
+      "needs_human_review": 6,
+      "core_correct": 0,
+      "full_complete": 0
+    }
+  },
+  "disclaimer": "Training-fit evaluation only. These are the 44 examples the model was trained on. Scores measure fit to training data, not generalization. Do not use them as held-out evidence or as a replacement for evaluation v2.",
+  "epoch": 1,
+  "checkpoint": "models\\experiments\\exp2a\\run-20261126T125449Z\\checkpoints\\epoch-1",
+  "evaluation_type": "training_fit",
+  "isolation": {
+    "checks": {
+      "python_rng_restored": true,
+      "numpy_rng_restored": true,
+      "torch_rng_restored": true,
+      "cuda_rng_restored": true,
+      "shuffle_generator_unchanged": true,
+      "model_mode_restored": true,
+      "use_cache_restored": true,
+      "optimizer_state_unchanged": true,
+      "scheduler_state_unchanged": true,
+      "optimizer_step_unchanged": true,
+      "gradients_unchanged": true,
+      "trainable_parameters_unchanged": true,
+      "deterministic_algorithms_restored": true,
+      "generation_config_restored": true
+    },
+    "training_mode_before": true,
+    "use_cache_before": false,
+    "optimizer_step": 11,
+    "optimizer_steps_before": 11,
+    "optimizer_steps_after": 11
+  },
+  "timings": {
+    "generation_seconds": 211.4,
+    "total_seconds": 211.5
+  }
+}

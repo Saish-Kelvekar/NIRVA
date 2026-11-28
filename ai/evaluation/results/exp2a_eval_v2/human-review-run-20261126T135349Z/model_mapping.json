@@ -1,0 +1,164 @@
+{
+  "warning": "Open only after all 44 verdicts are recorded. This file reveals which model produced each blinded answer.",
+  "package": "exp2a_eval_v2_human_review",
+  "source_run": "ai/evaluation/results/exp2a_eval_v2/run-20261126T135349Z",
+  "mapping": {
+    "Model A": {
+      "key": "exp1_final",
+      "label": "Experiment 1 final adapter",
+      "kind": "adapter",
+      "training_config": "ai/experiments/exp1/config.json",
+      "run_dir": "models/experiments/exp1/run-20261123T164601Z",
+      "path": "models/experiments/exp1/run-20261123T164601Z/adapter_final",
+      "files_sha256": {
+        "adapter_config.json": "a0370397abe36357fe7283b0f62ee4c14c536bd6327f57b4cc24164a7e3c25fe",
+        "adapter_model.safetensors": "bc8a166b48c13c75181b82dee3e88355e1cbbbdf5519c9dff005cd118a0b1a55"
+      },
+      "training": {
+        "started_utc": "2026-11-23T16:46:01.120748+00:00",
+        "finished_utc": "2026-11-23T16:50:09.243916+00:00",
+        "epochs": [
+          {
+            "epoch": 1,
+            "mean_loss": 1.80369
+          },
+          {
+            "epoch": 2,
+            "mean_loss": 1.62026
+          },
+          {
+            "epoch": 3,
+            "mean_loss": 1.53259
+          }
+        ],
+        "schedule": {
+          "optimizer_steps_per_epoch": 11,
+          "total_optimizer_steps": 33,
+          "effective_batch_size": 4
+        },
+        "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb"
+      },
+      "answers_sha256": "fc752b9ac472e1015485f042f199a46ca76cb63dc3a5944f0537042758be0acf"
+    },
+    "Model B": {
+      "key": "base",
+      "label": "Base Qwen2.5-0.5B-Instruct",
+      "kind": "base",
+      "answers_sha256": "a589cb976e9eaa3c4641cdaefd8e66176f269c358b492e8d8bc762004079bd3a"
+    },
+    "Model C": {
+      "key": "exp2a_epoch7",
+      "label": "Experiment 2A epoch 7 adapter",
+      "kind": "adapter",
+      "training_config": "ai/experiments/exp2a/config.json",
+      "run_dir": "models/experiments/exp2a/run-20261126T125449Z",
+      "path": "models/experiments/exp2a/run-20261126T125449Z/checkpoints/epoch-7",
+      "files_sha256": {
+        "adapter_config.json": "4e5057a2464f9f229f2e1cebc475a95136c4f635ac04995b234301abf3f9887d",
+        "adapter_model.safetensors": "15035f373452187aec55ab89e6aa2697fff5ba9b63eac14de716ac22ee26deeb"
+      },
+      "training": {
+        "started_utc": "2026-11-26T12:54:49.037649+00:00",
+        "finished_utc": "2026-11-26T13:31:03.526975+00:00",
+        "epochs": [
+          {
+            "epoch": 1,
+            "mean_loss": 1.74715
+          },
+          {
+            "epoch": 2,
+            "mean_loss": 1.41409
+          },
+          {
+            "epoch": 3,
+            "mean_loss": 1.1368
+          },
+          {
+            "epoch": 4,
+            "mean_loss": 0.9176
+          },
+          {
+            "epoch": 5,
+            "mean_loss": 0.75081
+          },
+          {
+            "epoch": 6,
+            "mean_loss": 0.62236
+          },
+          {
+            "epoch": 7,
+            "mean_loss": 0.53587
+          },
+          {
+            "epoch": 8,
+            "mean_loss": 0.4873
+          }
+        ],
+        "schedule": {
+          "optimizer_steps_per_epoch": 11,
+          "total_optimizer_steps": 88,
+          "effective_batch_size": 4
+        },
+        "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb"
+      },
+      "answers_sha256": "38a39b67e00131a99b88e2f6676c73cfb730105c84bbfbdd19a14a2f0d45971c"
+    },
+    "Model D": {
+      "key": "exp2a_epoch8",
+      "label": "Experiment 2A epoch 8 adapter",
+      "kind": "adapter",
+      "training_config": "ai/experiments/exp2a/config.json",
+      "run_dir": "models/experiments/exp2a/run-20261126T125449Z",
+      "path": "models/experiments/exp2a/run-20261126T125449Z/checkpoints/epoch-8",
+      "files_sha256": {
+        "adapter_config.json": "4e5057a2464f9f229f2e1cebc475a95136c4f635ac04995b234301abf3f9887d",
+        "adapter_model.safetensors": "1b2be2565d307b6061760621dc27c86b70c57dd9f7a57af2cce6607468a9874d"
+      },
+      "training": {
+        "started_utc": "2026-11-26T12:54:49.037649+00:00",
+        "finished_utc": "2026-11-26T13:31:03.526975+00:00",
+        "epochs": [
+          {
+            "epoch": 1,
+            "mean_loss": 1.74715
+          },
+          {
+            "epoch": 2,
+            "mean_loss": 1.41409
+          },
+          {
+            "epoch": 3,
+            "mean_loss": 1.1368
+          },
+          {
+            "epoch": 4,
+            "mean_loss": 0.9176
+          },
+          {
+            "epoch": 5,
+            "mean_loss": 0.75081
+          },
+          {
+            "epoch": 6,
+            "mean_loss": 0.62236
+          },
+          {
+            "epoch": 7,
+            "mean_loss": 0.53587
+          },
+          {
+            "epoch": 8,
+            "mean_loss": 0.4873
+          }
+        ],
+        "schedule": {
+          "optimizer_steps_per_epoch": 11,
+          "total_optimizer_steps": 88,
+          "effective_batch_size": 4
+        },
+        "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb"
+      },
+      "answers_sha256": "56a0dee703d8d750febb6c0d0f7a81e57ce7a98ca042999f09a08d2f93c0ed42"
+    }
+  }
+}

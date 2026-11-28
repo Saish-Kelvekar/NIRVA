@@ -1,0 +1,70 @@
+{
+    "experiment": "exp2a_heldout_eval_v2",
+    "description": "Held-out evaluation v2 comparison for Experiment 2A: base Qwen2.5-0.5B-Instruct, the Experiment 1 final adapter, and Experiment 2A epoch 7 and epoch 8 adapters, using the frozen 11-question evaluation v2 dataset and grading criteria.",
+    "training_config": "ai/experiments/exp2a/config.json",
+    "prompt": {
+        "system_prompt": "canonical",
+        "note": "pipeline_common.CANONICAL_SYSTEM_PROMPT, formatted with the base tokenizer chat template exactly as in training."
+    },
+    "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "max_new_tokens": 200,
+        "repetition_penalty": 1.1,
+        "eos_token_ids": [151645, 151643],
+        "pad_token_id": 151643,
+        "note": "Greedy decoding matching Experiment 1 evaluation v2 exactly."
+    },
+    "seed": 42,
+    "output_root": "ai/evaluation/results/exp2a_eval_v2",
+    "models": [
+        {
+            "key": "base",
+            "label": "Base Qwen2.5-0.5B-Instruct",
+            "kind": "base",
+            "training_config": "ai/experiments/exp2a/config.json"
+        },
+        {
+            "key": "exp1_final",
+            "label": "Experiment 1 final adapter",
+            "kind": "adapter",
+            "training_config": "ai/experiments/exp1/config.json",
+            "run_dir": "models/experiments/exp1/run-20261123T164601Z",
+            "adapter": {
+                "path": "models/experiments/exp1/run-20261123T164601Z/adapter_final",
+                "files_sha256": {
+                    "adapter_config.json": "a0370397abe36357fe7283b0f62ee4c14c536bd6327f57b4cc24164a7e3c25fe",
+                    "adapter_model.safetensors": "bc8a166b48c13c75181b82dee3e88355e1cbbbdf5519c9dff005cd118a0b1a55"
+                }
+            }
+        },
+        {
+            "key": "exp2a_epoch7",
+            "label": "Experiment 2A epoch 7 adapter",
+            "kind": "adapter",
+            "training_config": "ai/experiments/exp2a/config.json",
+            "run_dir": "models/experiments/exp2a/run-20261126T125449Z",
+            "adapter": {
+                "path": "models/experiments/exp2a/run-20261126T125449Z/checkpoints/epoch-7",
+                "files_sha256": {
+                    "adapter_config.json": "4e5057a2464f9f229f2e1cebc475a95136c4f635ac04995b234301abf3f9887d",
+                    "adapter_model.safetensors": "15035f373452187aec55ab89e6aa2697fff5ba9b63eac14de716ac22ee26deeb"
+                }
+            }
+        },
+        {
+            "key": "exp2a_epoch8",
+            "label": "Experiment 2A epoch 8 adapter",
+            "kind": "adapter",
+            "training_config": "ai/experiments/exp2a/config.json",
+            "run_dir": "models/experiments/exp2a/run-20261126T125449Z",
+            "adapter": {
+                "path": "models/experiments/exp2a/run-20261126T125449Z/checkpoints/epoch-8",
+                "files_sha256": {
+                    "adapter_config.json": "4e5057a2464f9f229f2e1cebc475a95136c4f635ac04995b234301abf3f9887d",
+                    "adapter_model.safetensors": "1b2be2565d307b6061760621dc27c86b70c57dd9f7a57af2cce6607468a9874d"
+                }
+            }
+        }
+    ]
+}

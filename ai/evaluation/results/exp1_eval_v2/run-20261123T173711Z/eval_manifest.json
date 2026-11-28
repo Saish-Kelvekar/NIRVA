@@ -1,0 +1,137 @@
+{
+  "experiment": "exp1",
+  "timestamp_utc": "2026-11-23T17:40:52+00:00",
+  "eval_config": "C:\\Users\\ASUS\\OneDrive\\Desktop\\dandeli-ai\\ai\\experiments\\exp1\\eval_v2_config.json",
+  "eval_config_sha256_lf": "4cb805014f9f84893c9cabe180f6648acb1dfde20a06c51fe5731503b7b29001",
+  "training_config": "ai/experiments/exp1/config.json",
+  "git": {
+    "head": "7511cd667155b28de47b9354fa1810ffe4ca15b5",
+    "uncommitted_changes": 5
+  },
+  "base_model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "path": "models/qwen2.5-0.5b-instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "adapter": {
+    "run_dir": "models/experiments/exp1/run-20261123T164601Z",
+    "path": "models/experiments/exp1/run-20261123T164601Z/adapter_final",
+    "files_sha256": {
+      "adapter_config.json": "a0370397abe36357fe7283b0f62ee4c14c536bd6327f57b4cc24164a7e3c25fe",
+      "adapter_model.safetensors": "bc8a166b48c13c75181b82dee3e88355e1cbbbdf5519c9dff005cd118a0b1a55"
+    },
+    "training": {
+      "started_utc": "2026-11-23T16:46:01.120748+00:00",
+      "finished_utc": "2026-11-23T16:50:09.243916+00:00",
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_loss": 1.80369
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 1.62026
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 1.53259
+        }
+      ],
+      "schedule": {
+        "optimizer_steps_per_epoch": 11,
+        "total_optimizer_steps": 33,
+        "effective_batch_size": 4
+      },
+      "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb"
+    }
+  },
+  "data": {
+    "questions": "data/nirva_eval_v2.json",
+    "questions_sha256_lf": "c479d47445e840c0c34ae6344bf088b34def540087e56f224d941541156c83fe",
+    "grading": "data/nirva_eval_v2_grading.json",
+    "grading_sha256_lf": "a90fb169dde975cbf64b08c50fca8927b0652df46041eabf4ce89c467b10c0d0",
+    "train_file": "data/final_train.jsonl",
+    "train_sha256_lf": "7867e2539c5f24ee73eae0689ef1c5d06e8b5c1e23b545086c53925c6649a2bb",
+    "leakage": {
+      "eval_v2_overlaps": 0,
+      "eval_v1_overlaps": [
+        1,
+        5
+      ]
+    }
+  },
+  "prompt": {
+    "system_prompt": "You are NIRVA, a local assistant focused on Dandeli,\nUttara Kannada, Karnataka, India.\n\nAnswer using reliable information.\nDo not invent facts or add unsupported details.\nIf information is unavailable, acknowledge uncertainty.\nPolitely decline unrelated questions.",
+    "system_prompt_sha256": "8d77c0fa328934fcb18ab86abd1126d604ae79c4560308286ea3748fd496b2ea",
+    "format": "tokenizer.apply_chat_template([system, user], add_generation_prompt=True)"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 200,
+    "repetition_penalty": 1.1,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "questions": {
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "count": 11,
+    "total": 11,
+    "partial": false
+  },
+  "answers_sha256": {
+    "base": "a589cb976e9eaa3c4641cdaefd8e66176f269c358b492e8d8bc762004079bd3a",
+    "adapter": "fc752b9ac472e1015485f042f199a46ca76cb63dc3a5944f0537042758be0acf"
+  },
+  "sanity": {
+    "question_id": 1,
+    "matches_base": true
+  },
+  "timings": {
+    "base_seconds": 144.8,
+    "adapter_seconds": 57.7
+  },
+  "versions": {
+    "python": "3.13.3",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.23.0",
+    "peft": "0.21.3"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "torch_threads": 10
+  },
+  "determinism": "greedy decoding; torch.manual_seed(seed); torch.use_deterministic_algorithms(True, warn_only=True)",
+  "reproducibility": {
+    "compared_with": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\claude\\36605ffad0e11150\\9eab2696-30a7-4b73-902f-b8a847e88844\\scratchpad\\full_run1",
+    "same_inputs": true,
+    "identical_answers": {
+      "base": true,
+      "adapter": true
+    }
+  },
+  "outputs_sha256": {
+    "adapter_answers.json": "974b0da26df2bdabea00afa3d68ecdf3b5f59a35edf411ff067b9612638be28d",
+    "automated_checks.json": "d59062dc596b53bbb0bde101f8e0b76be680a3729e81aa643ba86e09c6d2422f",
+    "base_answers.json": "8aaa6d86a8bbb8a2ab03e54b001e41fac8f90777224b73a7a60713b0c1f304bf",
+    "comparison_report.md": "ed57aa1c4d97e746a350d13b22955ae7d598372ea480699c9b1f645038476814",
+    "human_review.json": "80206565eb96e240fc3192c56b907cafa00fc4153a880bf3b6e817eff14efeca"
+  }
+}
